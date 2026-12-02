@@ -1,0 +1,369 @@
+
+====================================================================================================
+1. CABEÇALHO
+====================================================================================================
+  ROM : Mario & Luigi - Superstar Saga (Europe) (En,Fr,De,Es,It).gba   16,777,216 bytes   CRC32 170CC574
+  perfil: mario_luigi_ss_europe   mensagens: 11935   .tbl: minha.tbl (133 bytes mapeados)
+  idioma    cribs     palavras c/ byte alto  casadas c/ crib
+  English   não                           7                0
+  French    sim                       3,632            1,286
+  German    sim                       2,153              518
+  Italian   sim                       1,376            1,220
+  Spanish   sim                       5,949            1,465
+  Idiomas sem lista de cribs (ex.: English) não geram votos, mas entram na evidência crua.
+  Método: votos por palavra conhecida; NENHUMA tabela de caracteres é pressuposta.
+
+====================================================================================================
+2. CANDIDATOS POR BYTE (bytes >= 0x80, exceto FF)
+====================================================================================================
+  votos: meio/fim de palavra | inicial | MAIÚSC.; "Lat1" é só referência (hipótese); proposta exige
+  >= 5 votos e margem >= 3x sobre o 2º candidato.
+  byte Lat1   usos  posição(i/m/C) melhor (meio)    inicial        MAIÚSC.       .tbl  proposta
+    82    ·     26    26/   0/  0   -                è 6/5          -                -  ?
+    97    ·     28    17/  11/  0   -                -              -                -  ?
+    9C    ·     13     5/   8/  0   -                -              -                œ  ?
+    A1    ¡   1915  1802/  15/ 98   -                é 1/0          -                ¡  ?
+    AA    ª      4     4/   0/  0   -                -              -                ª  ?
+    B4    ´     10    10/   0/  0   -                à 2/2          -                -  ?
+    BA    º      8     0/   8/  0   é 8/0            -              -                º  é  [minúscula (meio/fim de palavra)]
+    BF    ¿    570   543/   2/ 25   -                -              -                ¿  ?
+    C1    Á      6     3/   1/  2   á 1/0            -              Á 1/0            Á  ?
+    C4    Ä     15    12/   0/  3   -                -              -                Ä  ?
+    C7    Ç     25    25/   0/  0   -                ç 25/0         -                Ç  ç  [AMBÍGUA: só aparece como letra inicial (minúscula ou maiúscula)]
+    C8    È     80    80/   0/  0   -                è 80/0         -                È  è  [AMBÍGUA: só aparece como letra inicial (minúscula ou maiúscula)]
+    C9    É     55    20/  13/ 22   -                -              É 19/0           É  ?
+    CD    Í      5     0/   1/  4   -                -              -                Í  ?
+    D1    Ñ     11     7/   1/  3   -                -              -                Ñ  ?
+    D3    Ó      3     0/   0/  3   -                -              Ó 1/0            Ó  ?
+    D4    Ô      1     1/   0/  0   -                à 1/0          -                Ô  ?
+    D6    Ö      3     3/   0/  0   -                -              -                Ö  ?
+    DA    Ú      3     1/   2/  0   ú 1/0            -              -                Ú  ?
+    DC    Ü     31    28/   0/  3   -                ü 9/0          Ü 1/0            Ü  ü  [AMBÍGUA: só aparece como letra inicial (minúscula ou maiúscula)]
+    DF    ß    134     0/ 134/  0   ß 41/0           -              -                ß  ß  [minúscula (meio/fim de palavra)]
+    E0    à    781   410/ 371/  0   à 227/26         à 410/0        -                à  à  [minúscula (meio/fim de palavra)]
+    E1    á    785     7/ 778/  0   á 352/7          á 2/0          -                á  á  [minúscula (meio/fim de palavra)]
+    E2    â    106     4/ 102/  0   â 74/0           â 3/0          -                â  â  [minúscula (meio/fim de palavra)]
+    E4    ä    632    14/ 618/  0   ä 54/0           -              -                ä  ä  [minúscula (meio/fim de palavra)]
+    E7    ç     99    62/  37/  0   ç 15/0           ç 62/0         -                ç  ç  [minúscula (meio/fim de palavra)]
+    E8    è    846   455/ 391/  0   è 181/0          è 455/0        -                è  è  [minúscula (meio/fim de palavra)]
+    E9    é   3334   264/3070/  0   é 465/31         é 63/0         -                é  é  [minúscula (meio/fim de palavra)]
+    EA    ê    338   164/ 174/  0   ê 54/0           ê 77/0         -                ê  ê  [minúscula (meio/fim de palavra)]
+    EB    ë      3     0/   3/  0   -                -              -                ë  ?
+    EC    ì    241     0/ 241/  0   ì 230/10         -              -                ì  ì  [minúscula (meio/fim de palavra)]
+    ED    í   1240     2/1238/  0   í 436/0          -              -                í  í  [minúscula (meio/fim de palavra)]
+    EE    î    147     9/ 138/  0   î 5/0            î 9/0          -                î  î  [minúscula (meio/fim de palavra)]
+    EF    ï      3     0/   3/  0   -                -              -                ï  ?
+    F1    ñ    287    14/ 273/  0   ñ 81/0           -              -                ñ  ñ  [minúscula (meio/fim de palavra)]
+    F2    ò    159     0/ 159/  0   ò 96/12          -              -                ò  ò  [minúscula (meio/fim de palavra)]
+    F3    ó    616     0/ 616/  0   ó 187/0          -              -                ó  ó  [minúscula (meio/fim de palavra)]
+    F4    ô     89     0/  89/  0   ô 39/0           -              -                ô  ô  [minúscula (meio/fim de palavra)]
+    F6    ö    488    14/ 474/  0   ö 81/1           ö 5/0          -                ö  ö  [minúscula (meio/fim de palavra)]
+    F9    ù    153     0/ 153/  0   ù 142/2          -              -                ù  ù  [minúscula (meio/fim de palavra)]
+    FA    ú    132    32/ 100/  0   ú 61/0           ú 8/0          -                ú  ú  [minúscula (meio/fim de palavra)]
+    FB    û     55     0/  55/  0   û 26/0           -              -                û  û  [minúscula (meio/fim de palavra)]
+    FC    ü    887    64/ 823/  0   ü 308/1          ü 24/0         -                ü  ü  [minúscula (meio/fim de palavra)]
+  (formato dos candidatos: caractere votos/votos_do_2º)
+  bytes com proposta forte: 22 de 43   concordam com Latin-1: 21   discordam: 1
+  bytes AMBÍGUOS (só aparecem como letra inicial; minúscula ou maiúscula?): C7~'ç', C8~'è', DC~'ü'
+     BA -> 'é' (Latin-1 diria 'º')
+  .tbl fornecida DISCORDA da evidência em: BA: .tbl='º', evidência='é'
+  usados e NÃO mapeados na .tbl: 82 97 B4
+
+====================================================================================================
+3. EVIDÊNCIA CRUA POR BYTE (palavras e janelas mais frequentes)
+====================================================================================================
+
+  -- byte 82   usado 26x   por idioma: Eng 5, Fre 5, Ger 5, Ita 6, Spa 5
+     Eng palavras: {82}×5
+     Fre palavras: {82}×5
+     Ger palavras: {82}×5
+     Ita palavras: {82}×6
+     Spa palavras: {82}×5
+     janelas: .{FF}{0C}«82»×22, !{FF}{0C}«82»×4
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte 97   usado 28x   por idioma: Spa 28
+     Spa palavras: {97}Verso×3, {97}×3, {97}La×2, {97}Para×2, bigotudos{97}×2, rat{F3}n{97}×1, {97}Planchas×1, acero{97}×1
+     janelas: 5{FF}5«97»Ver×3, {01}{FF}5«97»La ×2, 5{FF}5«97»Par×2, t{F3}n«97»{FF}{11}{00}×1, {01}{FF}5«97»Pla×1, ero«97»{FF}{11}{00}×1, opo«97»{FF}{11}{00}×1, o 1«97»{FF}{11}{00}×1
+     como abertura (antes de palavra): seguido de "!" em 21%, de "?" em 7%, de nenhum em 71%  (n=14)
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte 9C   usado 13x   por idioma: Fre 13
+     Fre palavras: {9C}uf×3, c{9C}ur×3, v{9C}ux×3, v{9C}u×2, {9C}uvre×2
+     janelas: s v«9C»ux ×2, nd «9C»uf!×1,  L'«9C»uf ×1, et «9C»uf ×1, {FF}{00}v«9C»u e×1, u c«9C»ur ×1, s v«9C»ux.×1, e v«9C»u d×1
+     como abertura (antes de palavra): seguido de "!" em 100%, de "?" em 0%, de nenhum em 0%  (n=5)
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte A1   usado 1915x   por idioma: Spa 1915
+     Spa palavras: {A1}Has×87, {A1}No×82, {A1}Mario×48, {A1}Qu{E9}×42, {A1}Tienes×40, {A1}Es×36, {A1}Luigi×32, {A1}Oh×28
+     janelas: A{FF}%«A1»Has×80, A{FF}%«A1»Tie×29, {01}{FF}5«A1»Mar×27, {01}{FF}5«A1»Est×23, o! «A1»Lui×23, {01}{FF}5«A1»No ×21, {01}{FF}5«A1»Oh!×17, {01}{FF}5«A1»Qu{E9}×17
+     como abertura (antes de palavra): seguido de "!" em 100%, de "?" em 0%, de nenhum em 0%  (n=1823)
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte AA   usado 4x   por idioma: Spa 4
+     Spa palavras: {AA}×4
+     janelas: +1.«AA» pa×1, +2.«AA» pa×1, +3.«AA» pa×1, +4.«AA» pa×1
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte B4   usado 10x   por idioma: Eng 2, Fre 2, Ger 2, Ita 2, Spa 2
+     Eng palavras: {B4}×2
+     Fre palavras: {B4}×2
+     Ger palavras: {B4}×2
+     Ita palavras: {B4}×2
+     Spa palavras: {B4}×2
+     janelas:  {FF}{0C}«B4»×10
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte BA   usado 8x   por idioma: Ita 8
+     Ita palavras: n{BA}×4, N{BA}×4
+     janelas: {00}-N«BA» {FF}+×4, a n«BA» 1{FF}×1, a n«BA» 2{FF}×1, e n«BA» 1{FF}×1, e n«BA» 2{FF}×1
+     => proposta: 'é'  [minúscula (meio/fim de palavra)]  votos 8 (2º: 0)
+
+  -- byte BF   usado 570x   por idioma: Spa 570
+     Spa palavras: {BF}Qu{E9}×81, {BF}Quer{E9}is×47, {BF}A×24, {BF}Que×23, {BF}C{F3}mo×21, {BF}QU{C9}×18, {BF}Os×16, {BF}Por×16
+     janelas: {01}{FF}5«BF»Qu{E9}×44, {01}{FF}5«BF»Que×35, {01}{FF}5«BF»C{F3}m×13, {C9}? «BF»QU{C9}×12, {01}{FF}5«BF»Por×10, {FF}{0B}{01}«BF»Que×10, {01}{FF}5«BF»Jug×10, {01}{FF}5«BF»Est×9
+     como abertura (antes de palavra): seguido de "!" em 0%, de "?" em 100%, de nenhum em 0%  (n=557)
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte C1   usado 6x   por idioma: Spa 6
+     Spa palavras: {C1}lbum×2, {A1}R{C1}PIDO×1, {C1}rea×1, {A1}{C1}nimo×1, IR{C1}S×1
+     janelas: {01}{FF}5«C1»lbu×2, 3{A1}R«C1»PID×1, 5{FF}{03}«C1»rea×1, . {A1}«C1»nim×1, 3IR«C1»S..×1
+     como abertura (antes de palavra): seguido de "!" em 0%, de "?" em 0%, de nenhum em 100%  (n=3)
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte C4   usado 15x   por idioma: Ger 15
+     Ger palavras: {C4}h×6, K{C4}{C4}HSE×2, {C4}hm×1, {C4}ra×1, {C4}×1, {C4}u{DF}erste×1, {C4}rger×1, GR{DC}NK{C4}PPCHEN×1
+     janelas: {01}{FF}5«C4»h..×5, n? «C4»hm.×1, d K«C4»{C4}HS×1,  K{C4}«C4»HSE×1, er «C4»ra ×1,  d.«C4».,{FF}×1, fs «C4»u{DF}e×1, ur «C4»rge×1
+     como abertura (antes de palavra): seguido de "!" em 36%, de "?" em 18%, de nenhum em 45%  (n=11)
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte C7   usado 25x   por idioma: Fre 25
+     Fre palavras: {C7}a×25
+     janelas: {01}{FF}5«C7»a y×4, {01}{FF}5«C7»a f×2, .. «C7»a y×2, {01}{FF}5«C7»a s×2, s? «C7»a v×1, h! «C7»a y×1, .. «C7»a n×1, 5{FF}1«C7»a v×1
+     como abertura (antes de palavra): seguido de "!" em 76%, de "?" em 12%, de nenhum em 12%  (n=25)
+     => proposta: 'ç'  [AMBÍGUA: só aparece como letra inicial (minúscula ou maiúscula)]  votos 25 (2º: 0)   (NÃO entra na proposta de .tbl)
+
+  -- byte C8   usado 80x   por idioma: Ita 80
+     Ita palavras: {C8}×80
+     janelas: {01}{FF}5«C8» un×12, {01}{FF}5«C8» la×4, {01}{FF}5«C8» ar×4, {01}{FF}5«C8» ce×3, !{FF}{00}«C8» un×2, .{FF}{00}«C8» di×2, {FF}{0B}{01}«C8» un×2, {01}{FF}5«C8» ne×2
+     => proposta: 'è'  [AMBÍGUA: só aparece como letra inicial (minúscula ou maiúscula)]  votos 80 (2º: 0)   (NÃO entra na proposta de .tbl)
+
+  -- byte C9   usado 55x   por idioma: Fre 1, Spa 54
+     Fre palavras: {C9}coutez×1
+     Spa palavras: {BF}QU{C9}×18, {C9}sta×11, {A1}{C9}sta×5, {C9}ste×5, {A1}{C9}ste×4, {BF}{BF}QU{C9}×2, {C9}se×2, {A1}{C9}chame×1
+     janelas: {BF}QU«C9»? {BF}×12, {BF}QU«C9»?{FF}{00}×4, {01}{FF}5«C9»sta×3, {01}{FF}5«C9»ste×3, {FF}5{A1}«C9»ste×3, .{FF}{00}«C9»sta×2, {FF}5{A1}«C9»sta×2, {FF}{0B}{01}«C9»sta×2
+     como abertura (antes de palavra): seguido de "!" em 15%, de "?" em 5%, de nenhum em 80%  (n=20)
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte CD   usado 5x   por idioma: Spa 5
+     Spa palavras: {A1}INCRE{CD}BLE×1, JUD{CD}A×1, M{CD}×1, {A1}TUBER{CD}AS×1, JIJ{CD}×1
+     janelas: CRE«CD»BLE×1, JUD«CD»A E×1, a M«CD».{FF}{11}×1, BER«CD»AS!×1, JIJ«CD»!!!×1
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte D1   usado 11x   por idioma: Spa 11
+     Spa palavras: {D1}e×7, {BF}{D1}e×1, ENGA{D1}ADO×1, BA{D1}OOO×1, CHAMPI{D1}{D3}N×1
+     janelas: {01}{FF}5«D1»e, ×5, 5{FF}1«D1»e, ×1, !{FF}{00}«D1»e, ×1, {FF}5{BF}«D1»e? ×1, NGA«D1»ADO×1, {00}BA«D1»OOO×1, MPI«D1»{D3}N ×1
+     como abertura (antes de palavra): seguido de "!" em 71%, de "?" em 0%, de nenhum em 29%  (n=7)
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte D3   usado 3x   por idioma: Spa 3
+     Spa palavras: ACCI{D3}N×1, BOT{D3}N×1, CHAMPI{D1}{D3}N×1
+     janelas: CCI«D3»N M×1, BOT«D3»N!!×1, PI{D1}«D3»N I×1
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte D4   usado 1x   por idioma: Fre 1
+     Fre palavras: {D4}×1
+     janelas: {01}{FF}5«D4» gr×1
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte D6   usado 3x   por idioma: Ger 3
+     Ger palavras: {D6}ffne×2, {D6}rtchen×1
+     janelas: en «D6»rtc×1, {01}{FF}5«D6»ffn×1, !{FF}{00}«D6»ffn×1
+     como abertura (antes de palavra): seguido de "!" em 33%, de "?" em 33%, de nenhum em 33%  (n=3)
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte DA   usado 3x   por idioma: Spa 3
+     Spa palavras: {DA}ltimamente×1, {A1}{DA}salas×1, {A1}T{DA}×1
+     janelas: {01}{FF}5«DA»lti×1, . {A1}«DA»sal×1, {01}{A1}T«DA», N×1
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte DC   usado 31x   por idioma: Ger 31
+     Ger palavras: {DC}brigens×14, {DC}bung×7, {DC}ber×2, {DC}berpr{FC}fe×1, {DC}belt{E4}ter×1, {DC}berlieferung×1, {DC}berraschung×1, DAF{DC}R×1
+     janelas: {01}{FF}5«DC»bri×11, er «DC»bun×4, {01}{FF}5«DC»ber×2, {FF}{0B}{01}«DC»bri×2, ie «DC»bun×2, ...«DC»bri×1, f! «DC»ber×1, ie «DC»bel×1
+     como abertura (antes de palavra): seguido de "!" em 43%, de "?" em 14%, de nenhum em 43%  (n=28)
+     => proposta: 'ü'  [AMBÍGUA: só aparece como letra inicial (minúscula ou maiúscula)]  votos 9 (2º: 0)   (NÃO entra na proposta de .tbl)
+
+  -- byte DF   usado 134x   por idioma: Ger 134
+     Ger palavras: hei{DF}t×13, wei{DF}×10, Gro{DF}meister×7, Fu{DF}×5, Gro{DF}e×3, Spa{DF}×3, gro{DF}×3, Wei{DF}×3
+     janelas: Gro«DF»mei×7, hei«DF»t, ×4, lie«DF»lic×4, hei«DF»t e×4,  Fu«DF» de×3, Wei«DF»t d×2, wei«DF», o×2, gro«DF»em ×2
+     => proposta: 'ß'  [minúscula (meio/fim de palavra)]  votos 41 (2º: 0)
+
+  -- byte E0   usado 781x   por idioma: Fre 523, Ita 258
+     Fre palavras: {E0}×410, l{E0}×63, d{E9}j{E0}×19, Voil{E0}×18, L{E0}×7, voil{E0}×3, del{E0}×2, Hol{E0}×1
+     Ita palavras: sar{E0}×39, citt{E0}×36, l{E0}×28, gi{E0}×19, Gi{E0}×7, Civilt{E0}×7, realt{E0}×6, difficolt{E0}×5
+     janelas: ut «E0» l'×9, if «E0» po×9, if «E0» ra×8, if «E0» ca×8, itt«E0» {E8} ×7, itt«E0».{FF}{11}×7, ui «E0» l'×5, ilt«E0» Fa×5
+     => proposta: 'à'  [minúscula (meio/fim de palavra)]  votos 227 (2º: 26)
+
+  -- byte E1   usado 785x   por idioma: Spa 785
+     Spa palavras: m{E1}s×111, est{E1}×76, Jaj{E1}×33, Juaju{E1}×32, est{E1}n×24, ser{E1}×19, {A1}R{E1}pido×14, T{E1}ndem×12
+     janelas:  {A1}R«E1»pid×9, Est«E1»is ×7, uer«E1»is ×7, aju«E1».{FF}{11}×7, est«E1» en×7, est«E1»is ×7, ntr«E1»is ×7, dem«E1»s, ×6
+     como abertura (antes de palavra): seguido de "!" em 29%, de "?" em 0%, de nenhum em 71%  (n=7)
+     => proposta: 'á'  [minúscula (meio/fim de palavra)]  votos 352 (2º: 7)
+
+  -- byte E2   usado 106x   por idioma: Fre 106
+     Fre palavras: Ch{E2}teau×39, ch{E2}teau×35, gr{E2}ce×6, Gr{E2}ce×6, ch{E2}telain×4, d{E9}g{E2}ts×2, {E2}ge×2, Rel{E2}chez×2
+     janelas:  ch«E2»tea×34,  Ch«E2»tea×32, 5Gr«E2»ce ×5,  gr«E2»ce ×4,  ch«E2»tel×4, +Ch«E2»tea×3, {00}gr«E2»ce ×2, Rel«E2»che×2
+     como abertura (antes de palavra): seguido de "!" em 25%, de "?" em 50%, de nenhum em 25%  (n=4)
+     => proposta: 'â'  [minúscula (meio/fim de palavra)]  votos 74 (2º: 0)
+
+  -- byte E4   usado 632x   por idioma: Ger 632
+     Ger palavras: erh{E4}ltst×104, H{E4}mmer×24, w{E4}re×11, auszuw{E4}hlen×9, N{E4}chstes×9, Gr{FC}nk{E4}ppchen×8, sp{E4}ter×8, w{E4}chst×8
+     janelas: erh«E4»lts×104, e H«E4»mme×10, ats«E4»chl×9, zuw«E4»hle×9, s N«E4»chs×9, rkl«E4»ren×8, {FC}nk«E4»ppc×8, {FF}{00}H«E4»mme×8
+     como abertura (antes de palavra): seguido de "!" em 29%, de "?" em 29%, de nenhum em 43%  (n=14)
+     => proposta: 'ä'  [minúscula (meio/fim de palavra)]  votos 54 (2º: 0)
+
+  -- byte E7   usado 99x   por idioma: Fre 99
+     Fre palavras: {E7}a×62, le{E7}on×6, fa{E7}on×5, re{E7}u×4, Commen{E7}ons×3, rempla{E7}ant×3, aga{E7}ante×2, aga{E7}ant×2
+     janelas: st «E7»a!{FF}×4, aga«E7»ant×4, men«E7»ons×4, me «E7»a!{FF}×3, me «E7»a?{FF}×3, ue «E7»a v×3, pla«E7»ant×3,  le«E7»on.×3
+     como abertura (antes de palavra): seguido de "!" em 53%, de "?" em 29%, de nenhum em 18%  (n=62)
+     => proposta: 'ç'  [minúscula (meio/fim de palavra)]  votos 15 (2º: 0)
+
+  -- byte E8   usado 846x   por idioma: Fre 388, Ita 458
+     Fre palavras: tr{E8}s×67, pi{E8}ces×51, Fr{E8}res×22, Tr{E8}s×17, apr{E8}s×16, pr{E8}s×16, pi{E8}ce×9, fr{E8}res×8
+     Ita palavras: {E8}×455, Cio{E8}×1, caff{E8}×1, t{E8}×1
+     janelas:  pi«E8»ces×50,  Fr«E8»res×14,  tr«E8»s b×12, 5Tr«E8»s b×10, to «E8» un×10, ta «E8» la×9,  pr«E8»s d×8,  fr«E8»res×8
+     => proposta: 'è'  [minúscula (meio/fim de palavra)]  votos 181 (2º: 0)
+
+  -- byte E9   usado 3334x   por idioma: Fre 2317, Ger 26, Ita 46, Spa 945
+     Fre palavras: V{E9}g{E9}sia×174, V{E9}g{E9}toile×154, n{E9}on×54, H{E9}h{E9}h{E9}h{E9}h{E9}×45, {E9}t{E9}×44, Gragu{E9}mona×41, V{E9}g{E9}lia×30, H{E9}×24
+     Ger palavras: Cuv{E9}e×16, Caf{E9}×4, Ros{E9}×3, Gen{E9}ral×1, Sternbohnencaf{E9}×1, Caf{E9}s×1
+     Ita palavras: perch{E9}×16, Perch{E9}×11, Poich{E9}×5, finch{E9}×4, At{E9}lier×4, ros{E9}×3, Finch{E9}×2, n{E9}×1
+     Spa palavras: {BF}Qu{E9}×81, qu{E9}×59, ten{E9}is×50, {BF}Quer{E9}is×47, {A1}Qu{E9}×42, hab{E9}is×38, Jej{E9}×27, tambi{E9}n×27
+     janelas: V{E9}g«E9»sia×87, V{E9}g«E9»toi×77, uer«E9»is ×69, e V«E9»g{E9}s×67, agu«E9»mon×41, ten«E9»is ×37, hab«E9»is ×32, a V«E9»g{E9}t×26
+     como abertura (antes de palavra): seguido de "!" em 39%, de "?" em 15%, de nenhum em 45%  (n=264)
+     => proposta: 'é'  [minúscula (meio/fim de palavra)]  votos 465 (2º: 31)
+
+  -- byte EA   usado 338x   por idioma: Fre 338
+     Fre palavras: {EA}tes×86, {EA}tre×77, v{EA}tement×39, m{EA}me×35, v{EA}tements×19, pr{EA}ts×11, t{EA}te×8, arr{EA}ter×7
+     janelas: us «EA»tes×75, ut-«EA»tre×28, n v«EA»tem×28, s v«EA»tem×11, it «EA»tre×10, arr«EA»ter×7, e v«EA»tem×7, {FF}{00}v«EA»tem×7
+     como abertura (antes de palavra): seguido de "!" em 42%, de "?" em 20%, de nenhum em 38%  (n=164)
+     => proposta: 'ê'  [minúscula (meio/fim de palavra)]  votos 54 (2º: 0)
+
+  -- byte EB   usado 3x   por idioma: Fre 3
+     Fre palavras: no{EB}l×2, No{EB}l×1
+     janelas: {00}no«EB»l, ×1,  No«EB»l ?×1,  no«EB»l.{FF}×1
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte EC   usado 241x   por idioma: Ita 241
+     Ita palavras: S{EC}×130, cos{EC}×64, l{EC}×18, s{EC}×15, Cos{EC}×10, L{EC}×3, Etc{EC}×1
+     janelas: {FF}nS«EC»  {FF}×56, {FF}nS«EC» {FF}{03}×13, {FF}nS«EC»{FF}{00}{FF}×9, {FF}nS«EC»   ×9, cos«EC»...×5, {FF}nS«EC»{FF}{00} ×5, cos«EC»!!!×4, cos«EC» pr×4
+     => proposta: 'ì'  [minúscula (meio/fim de palavra)]  votos 230 (2º: 10)
+
+  -- byte ED   usado 1240x   por idioma: Spa 1240
+     Spa palavras: Jud{ED}a×218, Jij{ED}×122, S{ED}×107, aqu{ED}×93, jud{ED}as×53, as{ED}×33, As{ED}×30, s{ED}×29
+     janelas: Jud«ED»a E×69, jud«ED»as ×42, {FF}nS«ED»  {FF}×39, {FF}nS«ED» {FF}{03}×32, Jud«ED»a{FF} ×29, Jud«ED»a!{FF}×21, Jud«ED»a.{FF}×17, Jud«ED»a{FF}{00}×17
+     => proposta: 'í'  [minúscula (meio/fim de palavra)]  votos 436 (2º: 0)
+
+  -- byte EE   usado 147x   por idioma: Fre 147
+     Fre palavras: Ma{EE}tre×39, pla{EE}t×15, entra{EE}nement×12, {EE}le×9, ma{EE}trisez×7, Ma{EE}tresse×7, conna{EE}tre×5, para{EE}t×5
+     janelas:  Ma«EE»tre×22, 5Ma«EE»tre×17, tra«EE»nem×16,  ma«EE»tri×13, nna«EE»tre×8, pla«EE»t.{FF}×8, ara«EE»t q×4, tra«EE»ner×4
+     como abertura (antes de palavra): seguido de "!" em 11%, de "?" em 22%, de nenhum em 67%  (n=9)
+     => proposta: 'î'  [minúscula (meio/fim de palavra)]  votos 5 (2º: 0)
+
+  -- byte EF   usado 3x   por idioma: Fre 3
+     Fre palavras: ca{EF}d×2, A{EF}e×1
+     janelas:  ca«EF»d, ×2, {FF}5A«EF»e!{FF}×1
+     => sem proposta automática (sem votos suficientes): leia as palavras/janelas acima
+
+  -- byte F1   usado 287x   por idioma: Spa 287
+     Spa palavras: Champi{F1}{F3}n×72, {F1}e×14, champi{F1}{F3}n×13, monta{F1}a×13, se{F1}or×11, a{F1}os×10, Monta{F1}a×9, tama{F1}o×8
+     janelas: mpi«F1»{F3}n!×23, mpi«F1»{F3}n ×21, mpi«F1»{F3}n.×14, mpi«F1»{F3}n{FF}×12, nta«F1»a J×8, e, «F1»e, ×7, e, «F1»e..×7, mpi«F1»{F3}n,×7
+     como abertura (antes de palavra): seguido de "!" em 71%, de "?" em 0%, de nenhum em 29%  (n=14)
+     => proposta: 'ñ'  [minúscula (meio/fim de palavra)]  votos 81 (2º: 0)
+
+  -- byte F2   usado 159x   por idioma: Ita 159
+     Ita palavras: pu{F2}×49, per{F2}×10, dar{F2}×10, far{F2}×7, ci{F2}×7, Per{F2}×5, Perci{F2}×5, sar{F2}×4
+     janelas:  ci«F2» ch×6,  pu«F2» es×4,  pu«F2» pa×3, dar«F2» un×3, Per«F2»...×2, ner«F2» un×2,  pu«F2»{FF}{00}r×2,  pu«F2» sa×2
+     => proposta: 'ò'  [minúscula (meio/fim de palavra)]  votos 96 (2º: 12)
+
+  -- byte F3   usado 616x   por idioma: Spa 616
+     Spa palavras: Champi{F1}{F3}n×72, Bot{F3}n×53, Ne{F3}n×42, Acci{F3}n×23, s{F3}lo×22, c{F3}mo×22, {BF}C{F3}mo×21, d{F3}nde×19
+     janelas: pi{F1}«F3»n!{FF}×23, Bot«F3»n {1E}×22,  Ne«F3»n{FF} ×20, Bot«F3»n {1C}×17, aci«F3»n d×13, aci«F3»n{FF}{00}×12, pi{F1}«F3»n.{FF}×12, Bot«F3»n {18}×10
+     => proposta: 'ó'  [minúscula (meio/fim de palavra)]  votos 187 (2º: 0)
+
+  -- byte F4   usado 89x   por idioma: Fre 89
+     Fre palavras: bient{F4}t×18, c{F4}t{E9}×10, ic{F4}ne×9, ar{F4}me×7, fant{F4}me×7, ic{F4}nes×6, entrep{F4}t×4, plut{F4}t×3
+     janelas: ent«F4»t.{FF}×5, 'ar«F4»me ×5, +ic«F4»nes×4, 'ic«F4»ne ×4, n c«F4»t{E9} ×4,  ic«F4»ne ×3, ent«F4»t d×3, ant«F4»mes×3
+     => proposta: 'ô'  [minúscula (meio/fim de palavra)]  votos 39 (2º: 0)
+
+  -- byte F6   usado 488x   por idioma: Ger 488
+     Ger palavras: k{F6}nnt×36, k{F6}nnen×31, sch{F6}n×24, Pilzk{F6}nigreich×20, K{F6}nigin×17, Gr{F6}hlruine×17, geh{F6}rt×15, Gr{F6}hltal×13
+     janelas: lzk«F6»nig×29, r k«F6»nne×13, e R«F6»hre×13, n k«F6»nnt×12, r k«F6»nnt×11, n k«F6»nne×11, +Gr«F6»hlr×11, sch«F6»n! ×10
+     como abertura (antes de palavra): seguido de "!" em 29%, de "?" em 14%, de nenhum em 57%  (n=14)
+     => proposta: 'ö'  [minúscula (meio/fim de palavra)]  votos 81 (2º: 1)
+
+  -- byte F9   usado 153x   por idioma: Fre 35, Ita 118
+     Fre palavras: o{F9}×25, O{F9}×10
+     Ita palavras: pi{F9}×93, Pi{F9}×6, Trib{F9}×6, laggi{F9}×4, gi{F9}×3, lass{F9}×2, Laggi{F9}×2, trib{F9}×1
+     janelas: rib«F9» de×7, {00}pi«F9» fo×4,  pi«F9» pr×4,  pi«F9» al×4,  pi«F9» gi×3,  pi«F9» ta×3, 5Pi«F9» av×3,  pi«F9» be×3
+     => proposta: 'ù'  [minúscula (meio/fim de palavra)]  votos 142 (2º: 2)
+
+  -- byte FA   usado 132x   por idioma: Spa 132
+     Spa palavras: t{FA}×30, {FA}ltima×11, Seg{FA}n×10, alg{FA}n×10, {FA}til×9, men{FA}×8, T{FA}×6, D{FA}o×5
+     janelas: uy «FA»til×7, , t«FA» sa×5, Seg«FA»n m×4, {FF}5T«FA», {FF}×3, la «FA»lti×3, men«FA».{FF}{11}×3, Seg«FA»n l×3, Seg«FA»n e×3
+     como abertura (antes de palavra): seguido de "!" em 38%, de "?" em 16%, de nenhum em 47%  (n=32)
+     => proposta: 'ú'  [minúscula (meio/fim de palavra)]  votos 61 (2º: 0)
+
+  -- byte FB   usado 55x   por idioma: Fre 55
+     Fre palavras: s{FB}r×17, s{FB}rement×10, go{FB}ter×8, d{FB}×4, Go{FB}tez×3, go{FB}t×3, go{FB}tez×2, m{FB}risse×1
+     janelas:  go«FB»ter×8, {FF}{00}s«FB»rem×4, a s«FB»rem×3, n s«FB»r! ×3, s s«FB»r q×3, 5Go«FB»tez×2, n s«FB»r{FF}{00}×2,  go«FB»t d×2
+     => proposta: 'û'  [minúscula (meio/fim de palavra)]  votos 26 (2º: 0)
+
+  -- byte FC   usado 887x   por idioma: Ger 883, Spa 4
+     Ger palavras: f{FC}r×151, M{FC}nzen×38, {FC}ber×24, m{FC}sst×21, m{FC}ssen×19, Dr{FC}cke×15, F{FC}r×14, gr{FC}ne×14
+     Spa palavras: verg{FC}enza×3, antig{FC}edades×1
+     janelas: s f«FC»r e×19, 0 M«FC»nze×16, 5Dr«FC»cke×15, r m«FC»sst×13, ber«FC»hmt×11,   M«FC»nze×10,  gr«FC»ne ×10,  St«FC»ck{FF}×10
+     como abertura (antes de palavra): seguido de "!" em 45%, de "?" em 9%, de nenhum em 45%  (n=64)
+     => proposta: 'ü'  [minúscula (meio/fim de palavra)]  votos 308 (2º: 1)
+
+====================================================================================================
+4. COBERTURA DO PORTUGUÊS
+====================================================================================================
+  Para cada caractere: byte inferido pela evidência (se houver) e byte da .tbl (se fornecida).
+   car  inferido   .tbl   situação
+  -- minúsculas
+     á        E1     E1   byte inferido pela evidência dos idiomas do jogo
+     à        E0     E0   byte inferido pela evidência dos idiomas do jogo
+     â        E2     E2   byte inferido pela evidência dos idiomas do jogo
+     ã         -      -   SEM evidência: nenhum idioma do jogo (FR/ES/DE/IT) usa este caractere
+     é     BA E9     E9   byte inferido pela evidência dos idiomas do jogo
+     ê        EA     EA   byte inferido pela evidência dos idiomas do jogo
+     í        ED     ED   byte inferido pela evidência dos idiomas do jogo
+     ó        F3     F3   byte inferido pela evidência dos idiomas do jogo
+     ô        F4     F4   byte inferido pela evidência dos idiomas do jogo
+     õ         -      -   SEM evidência: nenhum idioma do jogo (FR/ES/DE/IT) usa este caractere
+     ú        FA     FA   byte inferido pela evidência dos idiomas do jogo
+     ç        E7     E7   byte inferido pela evidência dos idiomas do jogo
+     ü        FC     FC   byte inferido pela evidência dos idiomas do jogo
+  -- MAIÚSCULAS
+     Á         -     C1   só na .tbl (sem evidência nas mensagens)
+     À         -      -   SEM evidência: nenhum idioma do jogo (FR/ES/DE/IT) usa este caractere
+     Â         -      -   SEM evidência: nenhum idioma do jogo (FR/ES/DE/IT) usa este caractere
+     Ã         -      -   SEM evidência: nenhum idioma do jogo (FR/ES/DE/IT) usa este caractere
+     É         -     C9   só na .tbl (sem evidência nas mensagens)
+     Ê         -      -   SEM evidência: nenhum idioma do jogo (FR/ES/DE/IT) usa este caractere
+     Í         -     CD   só na .tbl (sem evidência nas mensagens)
+     Ó         -     D3   só na .tbl (sem evidência nas mensagens)
+     Ô         -     D4   só na .tbl (sem evidência nas mensagens)
+     Õ         -      -   SEM evidência: nenhum idioma do jogo (FR/ES/DE/IT) usa este caractere
+     Ú         -     DA   só na .tbl (sem evidência nas mensagens)
+     Ç         -     C7   só na .tbl (sem evidência nas mensagens)
+     Ü         -     DC   só na .tbl (sem evidência nas mensagens)
+  Observação: "sem evidência" NÃO prova que o glifo não exista; só os gráficos da fonte dizem isso.
+
+====================================================================================================
+5. RESUMO
+====================================================================================================
+  bytes >= 0x80 usados: 43   com proposta forte: 22   ambíguos: 3
+  português — byte conhecido: áàâéêíóôúçüÁÉÍÓÔÚÇÜ
+  português — SEM evidência nos idiomas do jogo: ãõÀÂÃÊÕ

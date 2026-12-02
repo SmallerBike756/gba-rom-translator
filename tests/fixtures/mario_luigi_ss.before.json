@@ -1,0 +1,22 @@
+{
+  "name": "mario_luigi_ss_europe",
+  "description": "Mario & Luigi: Superstar Saga (Europe) (En,Fr,De,Es,It). Tabela de mensagens com 5 ponteiros por registro (um por idioma). Dados do caso de estudo: base/stride/slots observados na ROM; terminador FF 0A 00 validado em C1/C2 20/20 nos registros 148, 1346, 2208 e 2242. Nao ha logica especifica do jogo no codigo: tudo que e do jogo esta neste arquivo.",
+  "table": {
+    "base": "0x4EA614",
+    "stride": "0x14",
+    "count": null,
+    "expected_records": 2387,
+    "slots": [
+      {"name": "English", "offset": 0},
+      {"name": "French",  "offset": 4},
+      {"name": "German",  "offset": 8},
+      {"name": "Italian", "offset": 12},
+      {"name": "Spanish", "offset": 16}
+    ]
+  },
+  "terminator": "FF0A00",
+  "target_slot": "English",
+  "encoding": {
+    "tbl": null
+  }
+}

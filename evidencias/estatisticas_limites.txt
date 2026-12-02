@@ -1,0 +1,434 @@
+==========================================================================================
+VALIDAÇÃO ESTATÍSTICA DA TABELA x FF 0A 00
+==========================================================================================
+  arquivo : /sdcard/Download/Mario & Luigi - Superstar Saga (Europe) (En,Fr,De,Es,It).gba
+  tamanho : 16,777,216 bytes (16.00 MB)   CRC32: 170CC574
+  título  : 'MARIO&LUIGIP'   código: 'A88P'   versão: 0   (nenhuma validação de versão é feita)
+  tabela  : base 0x4EA614  stride 0x14  slots: +00 English, +04 French, +08 German, +0C Italian, +10 Spanish
+  FF 0A 00 na ROM inteira: 13,300 ocorrências
+  extensão medida: 2387 registro(s) consecutivo(s) com os 5 ponteiros válidos
+  registros analisados: 2387   (esperado: 2387)
+  busca de FF 0A 00 limitada a 1,048,576 bytes por entrada
+
+DEFINIÇÕES
+  destino            ponteiro GBA do slot convertido em offset ROM
+  próximo destino    ponteiro da MESMA coluna no registro seguinte
+  FF0A00 do registro primeiro FF 0A 00 que COMEÇA em ou depois do destino
+  (busca limitada a 1 MiB a partir do destino)
+  tamanho_do_intervalo   = próximo_destino - destino
+  tamanho_ate_terminador = fim_do_FF0A00 - destino        (inclui os 3 bytes)
+  padding                = próximo_destino - fim_do_FF0A00
+  contagem no intervalo  = nº de FF 0A 00 inteiramente dentro de [destino, próximo)
+  "outro destino"        = ponteiro de qualquer OUTRO registro/slot, com valor
+  estritamente dentro do intervalo considerado
+  normal           = sem nenhuma anomalia de peso > 0 (veja a tabela de anomalias)
+  normal estrito   = normal e sem outro ponteiro em (destino, próximo destino)
+  A última linha da tabela (último registro) não tem próximo destino: não entra nos
+  cálculos de intervalo/padding, mas é avaliada quanto ao FF 0A 00 e ao destino.
+
+==========================================================================================
+RESUMO
+==========================================================================================
+                               English    French    German   Italian   Spanish     TOTAL
+  registros                       2387      2387      2387      2387      2387     11935
+  normais                         2383      2383      2383      2383      2383     11915
+  normais estritos                2383      2383      2383      2383      2383     11915
+  sem FF0A00                         0         0         0         0         0         0
+  mais de um FF0A00                  4         4         4         4         4        20
+  padding negativo                   0         0         0         0         0         0
+  destino duplicado                  0         0         0         0         0         0
+  destino dentro da msg              0         0         0         0         0         0
+  padding com dados                  2         1         1         1         2         7
+  FF atravessa limite                0         0         0         0         0         0
+  intervalo nao positivo             0         0         0         0         0         0
+
+  padding English : min 0  max 451673  média 348.01
+  padding French  : min 0  max 417374  média 350.91
+  padding German  : min 0  max 383331  média 352.08
+  padding Italian : min 0  max 364233  média 352.28
+  padding Spanish : min 0  max 466531  média 357.25
+
+==========================================================================================
+LAYOUT DA TABELA
+==========================================================================================
+  English  destinos de 0x3DB050 a 0x4DDE68   passos não crescentes na coluna: 0
+  French   destinos de 0x3DE890 a 0x4E11AC   passos não crescentes na coluna: 0
+  German   destinos de 0x3E2098 a 0x4E4234   passos não crescentes na coluna: 0
+  Italian  destinos de 0x3E5180 a 0x4E7394   passos não crescentes na coluna: 0
+  Spanish  destinos de 0x3E8400 a 0x4EA1C0   passos não crescentes na coluna: 0
+  contagem de FF 0A 00 em [destino, próximo destino), por idioma (se a maioria não for 1, os idiomas podem estar intercalados):
+    English  1x:2382  649x:1  4793x:1  3449x:1  137x:1
+    French   1x:2382  1685x:1  4457x:1  2621x:1  247x:1
+    German   1x:2382  2721x:1  4121x:1  1793x:1  357x:1
+    Italian  1x:2382  3757x:1  3785x:1  965x:1  467x:1
+    Spanish  1x:2382  4793x:1  3449x:1  137x:1  577x:1
+  faixas [mín, máx] de idiomas que se sobrepõem: English/French, English/German, English/Italian, English/Spanish, French/German, French/Italian, French/Spanish, German/Italian, German/Spanish, Italian/Spanish
+  registros com destinos estritamente crescentes entre os slots (+00<+04<...): 2387/2387
+
+==========================================================================================
+DESTINOS DUPLICADOS (global)
+==========================================================================================
+  destinos distintos: 11935   usados por mais de 1 ponteiro: 0   ponteiros envolvidos: 0
+
+==========================================================================================
+IDIOMA: English  (slot +00)
+==========================================================================================
+  total de registros (ponteiros lidos)      : 2387
+  destinos inválidos                        : 0
+  com próximo destino (intervalo analisável): 2386
+  registros normais                         : 2383 ( 99.8%)   [sem nenhuma anomalia de peso > 0]
+  registros normais estritos                : 2383 ( 99.8%)   [normais e sem outro destino em (destino, próximo)]
+  registros SEM FF0A00 no intervalo         : 0
+  registros com MAIS DE UM FF0A00           : 4
+      distribuição da contagem no intervalo: 137x:1, 649x:1, 3449x:1, 4793x:1
+
+  PADDING (= próximo_destino - fim_do_FF0A00)
+    todos com FF0A00 e próximo (n=2386): min 0   max 451673   média 348.01   mediana 2   p90 3   p99 3
+    só com exatamente 1 FF0A00 no intervalo (n=2382): min 0   max 3   média 1.49   mediana 1.5   p90 3   p99 3
+    padding negativo: 0
+    faixas (todos): 0:597  1:594  2:624  3:567  > 256:4
+    distribuição exata (exatamente 1 FF0A00; 4 valores distintos; até 15 mais comuns):
+      padding      2:    624  ( 26.2%)
+      padding      0:    597  ( 25.1%)
+      padding      1:    594  ( 24.9%)
+      padding      3:    567  ( 23.8%)
+    conteúdo do padding > 0: dados:2  grande:2  nenhum:597  zeros:1785
+    padding == (-fim_do_FF0A00) mod 4  (explicável por alinhar o próximo a 4 bytes): 2382/2382
+    destino mod 4: 0:2387  1:0  2:0  3:0
+
+  TAMANHOS
+    tamanho_ate_terminador (n=2387): min 13   max 940   média 96.44   mediana 74   p90 190   p99 384
+      menor: reg #54 dest 0x3DC758 = 13 bytes   maior: reg #1725 dest 0x47F9AC = 940 bytes
+    tamanho_do_intervalo (n=2386): min 16   max 451852   média 444.42   mediana 76   p90 192   p99 396
+      menor: reg #41 = 16 bytes   maior: reg #1346 = 451852 bytes
+    mensagens vazias (só FF 0A 00): 0     destino logo após um FF 0A 00: 597/2387
+
+  DESTINOS E SOBREPOSIÇÕES
+    entradas deste idioma com destino duplicado : 0
+    intervalos [destino, próximo) sobrepostos na coluna : 0
+    com outro destino DENTRO da mensagem [destino, FF0A00]    : 0
+    nº de outros destinos em (destino, próximo): 0:2382, 136:1, 596:1, 3448:1, 4792:1
+
+  ANOMALIAS POR TIPO (nº de entradas)
+    MULTI_FF0A00                    4   mais de um FF 0A 00 dentro de [destino, próximo destino)
+    PADDING_COM_DADOS               2   padding > 0 com bytes diferentes de 00 e de FF
+    OUTRO_DEST_NO_INTERVALO         4   (info) outro ponteiro cai em (destino, próximo destino)
+    SEM_PROXIMO                     1   (info) último registro: sem próximo destino
+
+==========================================================================================
+IDIOMA: French  (slot +04)
+==========================================================================================
+  total de registros (ponteiros lidos)      : 2387
+  destinos inválidos                        : 0
+  com próximo destino (intervalo analisável): 2386
+  registros normais                         : 2383 ( 99.8%)   [sem nenhuma anomalia de peso > 0]
+  registros normais estritos                : 2383 ( 99.8%)   [normais e sem outro destino em (destino, próximo)]
+  registros SEM FF0A00 no intervalo         : 0
+  registros com MAIS DE UM FF0A00           : 4
+      distribuição da contagem no intervalo: 247x:1, 1685x:1, 2621x:1, 4457x:1
+
+  PADDING (= próximo_destino - fim_do_FF0A00)
+    todos com FF0A00 e próximo (n=2386): min 0   max 417374   média 350.91   mediana 2   p90 3   p99 3
+    só com exatamente 1 FF0A00 no intervalo (n=2382): min 0   max 3   média 1.51   mediana 2   p90 3   p99 3
+    padding negativo: 0
+    faixas (todos): 0:597  1:562  2:627  3:596  > 256:4
+    distribuição exata (exatamente 1 FF0A00; 4 valores distintos; até 15 mais comuns):
+      padding      2:    627  ( 26.3%)
+      padding      0:    597  ( 25.1%)
+      padding      3:    596  ( 25.0%)
+      padding      1:    562  ( 23.6%)
+    conteúdo do padding > 0: dados:1  grande:3  nenhum:597  zeros:1785
+    padding == (-fim_do_FF0A00) mod 4  (explicável por alinhar o próximo a 4 bytes): 2382/2382
+    destino mod 4: 0:2387  1:0  2:0  3:0
+
+  TAMANHOS
+    tamanho_ate_terminador (n=2387): min 10   max 794   média 93.00   mediana 72   p90 183   p99 348
+      menor: reg #1199 dest 0x422250 = 10 bytes   maior: reg #1725 dest 0x493050 = 794 bytes
+    tamanho_do_intervalo (n=2386): min 12   max 417568   média 443.88   mediana 76   p90 184   p99 372
+      menor: reg #1199 = 12 bytes   maior: reg #1346 = 417568 bytes
+    mensagens vazias (só FF 0A 00): 0     destino logo após um FF 0A 00: 597/2387
+
+  DESTINOS E SOBREPOSIÇÕES
+    entradas deste idioma com destino duplicado : 0
+    intervalos [destino, próximo) sobrepostos na coluna : 0
+    com outro destino DENTRO da mensagem [destino, FF0A00]    : 0
+    nº de outros destinos em (destino, próximo): 0:2382, 246:1, 1645:1, 2620:1, 4456:1
+
+  ANOMALIAS POR TIPO (nº de entradas)
+    MULTI_FF0A00                    4   mais de um FF 0A 00 dentro de [destino, próximo destino)
+    PADDING_COM_DADOS               1   padding > 0 com bytes diferentes de 00 e de FF
+    OUTRO_DEST_NO_INTERVALO         4   (info) outro ponteiro cai em (destino, próximo destino)
+    SEM_PROXIMO                     1   (info) último registro: sem próximo destino
+
+==========================================================================================
+IDIOMA: German  (slot +08)
+==========================================================================================
+  total de registros (ponteiros lidos)      : 2387
+  destinos inválidos                        : 0
+  com próximo destino (intervalo analisável): 2386
+  registros normais                         : 2383 ( 99.8%)   [sem nenhuma anomalia de peso > 0]
+  registros normais estritos                : 2383 ( 99.8%)   [normais e sem outro destino em (destino, próximo)]
+  registros SEM FF0A00 no intervalo         : 0
+  registros com MAIS DE UM FF0A00           : 4
+      distribuição da contagem no intervalo: 357x:1, 1793x:1, 2721x:1, 4121x:1
+
+  PADDING (= próximo_destino - fim_do_FF0A00)
+    todos com FF0A00 e próximo (n=2386): min 0   max 383331   média 352.08   mediana 2   p90 3   p99 3
+    só com exatamente 1 FF0A00 no intervalo (n=2382): min 0   max 3   média 1.50   mediana 2   p90 3   p99 3
+    padding negativo: 0
+    faixas (todos): 0:590  1:597  2:604  3:591  > 256:4
+    distribuição exata (exatamente 1 FF0A00; 4 valores distintos; até 15 mais comuns):
+      padding      2:    604  ( 25.4%)
+      padding      1:    597  ( 25.1%)
+      padding      3:    591  ( 24.8%)
+      padding      0:    590  ( 24.8%)
+    conteúdo do padding > 0: dados:1  grande:3  nenhum:590  zeros:1792
+    padding == (-fim_do_FF0A00) mod 4  (explicável por alinhar o próximo a 4 bytes): 2382/2382
+    destino mod 4: 0:2387  1:0  2:0  3:0
+
+  TAMANHOS
+    tamanho_ate_terminador (n=2387): min 10   max 875   média 91.02   mediana 70   p90 179   p99 359
+      menor: reg #1199 dest 0x43E348 = 10 bytes   maior: reg #1725 dest 0x4A6968 = 875 bytes
+    tamanho_do_intervalo (n=2386): min 12   max 383584   média 443.08   mediana 72   p90 180   p99 376
+      menor: reg #1199 = 12 bytes   maior: reg #1346 = 383584 bytes
+    mensagens vazias (só FF 0A 00): 0     destino logo após um FF 0A 00: 593/2387
+
+  DESTINOS E SOBREPOSIÇÕES
+    entradas deste idioma com destino duplicado : 0
+    intervalos [destino, próximo) sobrepostos na coluna : 0
+    com outro destino DENTRO da mensagem [destino, FF0A00]    : 0
+    nº de outros destinos em (destino, próximo): 0:2382, 356:1, 1792:1, 2694:1, 4120:1
+
+  ANOMALIAS POR TIPO (nº de entradas)
+    MULTI_FF0A00                    4   mais de um FF 0A 00 dentro de [destino, próximo destino)
+    PADDING_COM_DADOS               1   padding > 0 com bytes diferentes de 00 e de FF
+    OUTRO_DEST_NO_INTERVALO         4   (info) outro ponteiro cai em (destino, próximo destino)
+    SEM_PROXIMO                     1   (info) último registro: sem próximo destino
+
+==========================================================================================
+IDIOMA: Italian  (slot +0C)
+==========================================================================================
+  total de registros (ponteiros lidos)      : 2387
+  destinos inválidos                        : 0
+  com próximo destino (intervalo analisável): 2386
+  registros normais                         : 2383 ( 99.8%)   [sem nenhuma anomalia de peso > 0]
+  registros normais estritos                : 2383 ( 99.8%)   [normais e sem outro destino em (destino, próximo)]
+  registros SEM FF0A00 no intervalo         : 0
+  registros com MAIS DE UM FF0A00           : 4
+      distribuição da contagem no intervalo: 467x:1, 965x:1, 3757x:1, 3785x:1
+
+  PADDING (= próximo_destino - fim_do_FF0A00)
+    todos com FF0A00 e próximo (n=2386): min 0   max 364233   média 352.28   mediana 2   p90 3   p99 3
+    só com exatamente 1 FF0A00 no intervalo (n=2382): min 0   max 3   média 1.55   mediana 2   p90 3   p99 3
+    padding negativo: 0
+    faixas (todos): 0:557  1:571  2:646  3:608  > 256:4
+    distribuição exata (exatamente 1 FF0A00; 4 valores distintos; até 15 mais comuns):
+      padding      2:    646  ( 27.1%)
+      padding      3:    608  ( 25.5%)
+      padding      1:    571  ( 24.0%)
+      padding      0:    557  ( 23.4%)
+    conteúdo do padding > 0: dados:1  grande:3  nenhum:557  zeros:1825
+    padding == (-fim_do_FF0A00) mod 4  (explicável por alinhar o próximo a 4 bytes): 2382/2382
+    destino mod 4: 0:2387  1:0  2:0  3:0
+
+  TAMANHOS
+    tamanho_ate_terminador (n=2387): min 10   max 856   média 90.87   mediana 71   p90 175   p99 355
+      menor: reg #1199 dest 0x45A3C4 = 10 bytes   maior: reg #1725 dest 0x4B9BB0 = 856 bytes
+    tamanho_do_intervalo (n=2386): min 12   max 364312   média 443.13   mediana 72   p90 176   p99 380
+      menor: reg #1199 = 12 bytes   maior: reg #148 = 364312 bytes
+    mensagens vazias (só FF 0A 00): 0     destino logo após um FF 0A 00: 558/2387
+
+  DESTINOS E SOBREPOSIÇÕES
+    entradas deste idioma com destino duplicado : 0
+    intervalos [destino, próximo) sobrepostos na coluna : 0
+    com outro destino DENTRO da mensagem [destino, FF0A00]    : 0
+    nº de outros destinos em (destino, próximo): 0:2382, 466:1, 964:1, 3743:1, 3784:1
+
+  ANOMALIAS POR TIPO (nº de entradas)
+    MULTI_FF0A00                    4   mais de um FF 0A 00 dentro de [destino, próximo destino)
+    PADDING_COM_DADOS               1   padding > 0 com bytes diferentes de 00 e de FF
+    OUTRO_DEST_NO_INTERVALO         4   (info) outro ponteiro cai em (destino, próximo destino)
+    SEM_PROXIMO                     1   (info) último registro: sem próximo destino
+
+==========================================================================================
+IDIOMA: Spanish  (slot +10)
+==========================================================================================
+  total de registros (ponteiros lidos)      : 2387
+  destinos inválidos                        : 0
+  com próximo destino (intervalo analisável): 2386
+  registros normais                         : 2383 ( 99.8%)   [sem nenhuma anomalia de peso > 0]
+  registros normais estritos                : 2383 ( 99.8%)   [normais e sem outro destino em (destino, próximo)]
+  registros SEM FF0A00 no intervalo         : 0
+  registros com MAIS DE UM FF0A00           : 4
+      distribuição da contagem no intervalo: 137x:1, 577x:1, 3449x:1, 4793x:1
+
+  PADDING (= próximo_destino - fim_do_FF0A00)
+    todos com FF0A00 e próximo (n=2386): min 0   max 466531   média 357.25   mediana 2   p90 3   p99 3
+    só com exatamente 1 FF0A00 no intervalo (n=2382): min 0   max 3   média 1.51   mediana 2   p90 3   p99 3
+    padding negativo: 0
+    faixas (todos): 0:600  1:569  2:616  3:597  > 256:4
+    distribuição exata (exatamente 1 FF0A00; 4 valores distintos; até 15 mais comuns):
+      padding      2:    616  ( 25.9%)
+      padding      0:    600  ( 25.2%)
+      padding      3:    597  ( 25.1%)
+      padding      1:    569  ( 23.9%)
+    conteúdo do padding > 0: dados:2  grande:2  nenhum:600  zeros:1782
+    padding == (-fim_do_FF0A00) mod 4  (explicável por alinhar o próximo a 4 bytes): 2382/2382
+    destino mod 4: 0:2387  1:0  2:0  3:0
+
+  TAMANHOS
+    tamanho_ate_terminador (n=2387): min 10   max 725   média 85.44   mediana 67   p90 160   p99 333
+      menor: reg #830 dest 0x46C5CC = 10 bytes   maior: reg #1725 dest 0x4CC710 = 725 bytes
+    tamanho_do_intervalo (n=2386): min 12   max 466600   média 442.66   mediana 68   p90 164   p99 348
+      menor: reg #830 = 12 bytes   maior: reg #148 = 466600 bytes
+    mensagens vazias (só FF 0A 00): 0     destino logo após um FF 0A 00: 601/2387
+
+  DESTINOS E SOBREPOSIÇÕES
+    entradas deste idioma com destino duplicado : 0
+    intervalos [destino, próximo) sobrepostos na coluna : 0
+    com outro destino DENTRO da mensagem [destino, FF0A00]    : 0
+    nº de outros destinos em (destino, próximo): 0:2382, 136:1, 576:1, 3448:1, 4792:1
+
+  ANOMALIAS POR TIPO (nº de entradas)
+    MULTI_FF0A00                    4   mais de um FF 0A 00 dentro de [destino, próximo destino)
+    PADDING_COM_DADOS               2   padding > 0 com bytes diferentes de 00 e de FF
+    OUTRO_DEST_NO_INTERVALO         4   (info) outro ponteiro cai em (destino, próximo destino)
+    SEM_PROXIMO                     1   (info) último registro: sem próximo destino
+
+==========================================================================================
+ANOMALIAS: TIPO x IDIOMA
+==========================================================================================
+  tipo                         English    French    German   Italian   Spanish     TOTAL
+  MULTI_FF0A00                       4         4         4         4         4        20
+  PADDING_COM_DADOS                  2         1         1         1         2         7
+  OUTRO_DEST_NO_INTERVALO            4         4         4         4         4        20
+  SEM_PROXIMO                        1         1         1         1         1         5
+
+==========================================================================================
+OS 20 CASOS MAIS ESTRANHOS (por gravidade das anomalias; desempate: maior padding)
+==========================================================================================
+  entradas com alguma anomalia de peso > 0: 20 de 11935
+   1. reg  148 English  dest 0x3DE608  próx 0x3EB1E8  FF0A00 0x3DE645  msg    64  pad  52128  cnt 649  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+        início do destino : 17 03 FF 0B 01 48 65 79 21 20 57 65 27 72 65 20 67 6F 69 6E 27 20 62 61
+        após o FF0A00     : 00 02 FF 0B 01 FF 35 FF 0A 00 00 00 00 02 FF 0B 01 FF 35 FF 0A 00 00 00
+   2. reg 2242 Spanish  dest 0x4DAA54  próx 0x4E7430  FF0A00 0x4DAA8E  msg    61  pad  51615  cnt 577  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+        início do destino : 10 03 FF 0B 01 FF 35 FF 0B 01 44 69 61 6D 61 6E 74 65 73 20 63 6F 6E 73
+        após o FF0A00     : 00 00 00 14 02 FF 0B 01 FF 04 FF 6E 59 65 73 20 FF 04 FF 6E 4E 6F 20 FF
+   3. reg 2242 Italian  dest 0x4DA000  próx 0x4E42C8  FF0A00 0x4DA041  msg    68  pad  41604  cnt 467  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+        início do destino : 12 03 FF 0B 01 FF 35 FF 0B 01 46 69 6E 6F 72 61 20 61 76 65 74 65 20 70
+        após o FF0A00     : 0B 03 FF 0B 01 FF 35 FF 33 A1 41 61 61 61 68 21 FF 11 01 FF 0A 00 00 00
+   4. reg 2242 German   dest 0x4D948C  próx 0x4E1258  FF0A00 0x4D94C4  msg    59  pad  32145  cnt 357  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+        início do destino : 0F 02 FF 0B 01 FF 35 FF 0B 01 47 65 73 61 6D 6D 65 6C 74 65 20 45 64 65
+        após o FF0A00     : 00 0C 03 FF 0B 01 FF 35 FF 33 41 67 68 68 68 21 21 21 FF 11 01 FF 0A 00
+   5. reg 2242 French   dest 0x4D88C4  próx 0x4DDF24  FF0A00 0x4D88FC  msg    59  pad  22053  cnt 247  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+        início do destino : 13 03 FF 0B 01 FF 35 FF 0B 01 56 6F 75 73 20 61 76 65 7A 2E 2E 2E FF 11
+        após o FF0A00     : 00 0B 03 FF 0B 01 FF 35 FF 33 4B 72 65 69 73 63 68 21 FF 11 01 FF 0A 00
+   6. reg 2208 Spanish  dest 0x4D6FFC  próx 0x4DA044  FF0A00 0x4D7047  msg    78  pad  12282  cnt 137  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+        início do destino : 16 03 FF 0B 01 FF 35 FF 41 FF 25 FF 35 A1 41 68 6F 72 61 20 70 6F 64 E9
+        após o FF0A00     : 00 00 11 03 FF 0B 01 FF 33 45 65 65 65 65 65 65 65 65 6B 21 FF 11 01 FF
+   7. reg 2242 English  dest 0x4D7C9C  próx 0x4DAA94  FF0A00 0x4D7CDE  msg    69  pad  11699  cnt 137  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+        início do destino : 13 03 FF 0B 01 FF 0B 01 53 6F 20 66 61 72 20 79 6F 75 27 76 65 20 63 6F
+        após o FF0A00     : 00 00 00 11 03 FF 0B 01 FF 35 FF 33 45 65 65 65 65 65 68 68 68 68 21 FF
+   8. reg  148 Spanish  dest 0x3EB1A0  próx 0x45D048  FF0A00 0x3EB1E2  msg    69  pad 466531  cnt 4793  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 14 03 FF 0B 01 FF 35 50 61 72 61 20 6D 6F 6E 74 61 72 20 65 6E 20 6C 61
+        após o FF0A00     : 00 00 00 0E 03 FF 0B 01 53 65 72 67 65 61 6E 74 20 53 74 61 72 73 68 61
+   9. reg 1346 English  dest 0x408F14  próx 0x477420  FF0A00 0x408FC4  msg   179  pad 451673  cnt 4793  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 19 05 FF 0B 01 49 66 20 79 6F 75 20 70 65 72 66 6F 72 6D 20 41 64 76 61
+        após o FF0A00     : 00 13 03 FF 0B 01 FF 35 53 65 72 67 65 6E 74 20 53 74 65 6C 6C 61 21 20
+  10. reg 1346 French   dest 0x42511C  próx 0x48B03C  FF0A00 0x4251DB  msg   194  pad 417374  cnt 4457  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 1A 05 FF 0B 01 FF 35 55 74 69 6C 69 73 65 7A 20 6C 65 73 20 63 6F 6D 6D
+        após o FF0A00     : 00 00 11 03 FF 0B 01 FF 35 53 65 72 67 65 61 6E 74 20 53 74 65 72 6E 73
+  11. reg 1346 German   dest 0x440FD0  próx 0x49EA30  FF0A00 0x4410CA  msg   253  pad 383331  cnt 4121  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 19 06 FF 0B 01 FF 35 56 65 72 6C E4 75 66 74 20 64 61 73 20 45 78 74 72
+        após o FF0A00     : 00 00 00 14 03 FF 0B 01 FF 35 53 65 72 67 65 6E 74 65 20 41 73 74 72 6F
+  12. reg  148 Italian  dest 0x3E81B8  próx 0x4410D0  FF0A00 0x3E8204  msg    79  pad 364233  cnt 3757  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 18 03 FF 0B 01 FF 35 53 65 20 76 6F 67 6C 69 61 6D 6F 20 75 73 61 72 65
+        após o FF0A00     : 00 00 02 FF 0B 01 FF 35 FF 0A 00 00 00 02 02 FF 0B 01 FF 35 FF 0F 02 FF
+  13. reg 1346 Italian  dest 0x45CF84  próx 0x4B1EF4  FF0A00 0x45D042  msg   193  pad 347823  cnt 3785  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 17 05 FF 0B 01 FF 35 55 73 61 6E 64 6F 20 43 6F 6D 61 6E 64 69 20 41 76
+        após o FF0A00     : 00 00 00 12 03 FF 0B 01 FF 35 A1 53 61 72 67 65 6E 74 6F 20 41 73 74 72
+  14. reg 1346 Spanish  dest 0x477358  próx 0x4C4FD0  FF0A00 0x47741B  msg   198  pad 318386  cnt 3449  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 18 05 FF 0B 01 FF 35 43 75 61 6E 64 6F 20 64 6F 6D 69 6E E9 69 73 20 6C
+        após o FF0A00     : 00 00 04 02 FF 0B 01 FF 41 FF 25 43 68 65 63 6B FF 11 01 FF 0A 00 11 02
+  15. reg 2208 English  dest 0x48AFFC  próx 0x4D704C  FF0A00 0x48B038  msg    63  pad 311313  cnt 3449  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 11 03 FF 0B 01 FF 41 FF 25 FF 35 59 6F 75 20 63 61 6E 20 6E 6F 77 20 75
+        após o FF0A00     : 00 06 02 FF 0B 01 FF 35 FF 41 FF 25 43 6F 6E 74 72 F4 6C 65 FF 11 01 FF
+  16. reg  148 German   dest 0x3E4EF8  próx 0x4251E0  FF0A00 0x3E4F4F  msg    90  pad 262798  cnt 2721  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 17 05 FF 0B 01 FF 35 54 6A 61 2C 20 77 69 72 20 67 65 68 65 6E 20 7A 75
+        após o FF0A00     : 00 00 00 02 FF 0B 01 FF 35 FF 0A 00 00 00 00 02 FF 0B 01 FF 35 FF 0A 00
+  17. reg 2208 French   dest 0x49E9E4  próx 0x4D7CE4  FF0A00 0x49EA2D  msg    76  pad 234164  cnt 2621  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 19 03 FF 0B 01 FF 35 FF 41 FF 25 FF 35 56 6F 75 73 20 70 6F 75 76 65 7A
+        após o FF0A00     : 04 02 FF 0B 01 FF 35 FF 41 FF 25 54 65 73 74 FF 11 01 FF 0A 00 00 00 00
+  18. reg  148 French   dest 0x3E1E2C  próx 0x408FC8  FF0A00 0x3E1E70  msg    71  pad 160085  cnt 1685  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 14 03 FF 0B 01 FF 35 50 6F 75 72 20 72 65 70 72 65 6E 64 72 65 20 6C 65
+        após o FF0A00     : 00 00 02 FF 0B 01 FF 35 FF 11 01 FF 0A 00 00 00 00 02 02 FF 0B 01 FF 35
+  19. reg 2208 German   dest 0x4B1EA0  próx 0x4D8900  FF0A00 0x4B1EF0  msg    83  pad 158221  cnt 1793  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 0F 05 FF 0B 01 FF 35 FF 41 FF 25 FF 35 49 68 72 20 68 61 62 74 20 65 69
+        após o FF0A00     : 00 06 02 FF 0B 01 FF 35 FF 41 FF 25 43 6F 6E 74 72 6F 6C 6C 61 FF 11 01
+  20. reg 2208 Italian  dest 0x4C4F80  próx 0x4D94C8  FF0A00 0x4C4FCA  msg    77  pad  83195  cnt 965  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+        início do destino : 15 03 FF 0B 01 FF 35 FF 41 FF 25 FF 35 4F 72 61 20 69 6E 20 62 61 74 74
+        após o FF0A00     : 00 00 00 05 02 FF 0B 01 FF 35 FF 41 FF 25 50 72 75 65 62 61 FF 11 01 FF
+
+==========================================================================================
+OS 20 MAIORES PADDINGS
+==========================================================================================
+   1. reg  148 Spanish  dest 0x3EB1A0  próx 0x45D048  FF0A00 0x3EB1E2  msg    69  pad 466531  cnt 4793  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+   2. reg 1346 English  dest 0x408F14  próx 0x477420  FF0A00 0x408FC4  msg   179  pad 451673  cnt 4793  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+   3. reg 1346 French   dest 0x42511C  próx 0x48B03C  FF0A00 0x4251DB  msg   194  pad 417374  cnt 4457  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+   4. reg 1346 German   dest 0x440FD0  próx 0x49EA30  FF0A00 0x4410CA  msg   253  pad 383331  cnt 4121  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+   5. reg  148 Italian  dest 0x3E81B8  próx 0x4410D0  FF0A00 0x3E8204  msg    79  pad 364233  cnt 3757  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+   6. reg 1346 Italian  dest 0x45CF84  próx 0x4B1EF4  FF0A00 0x45D042  msg   193  pad 347823  cnt 3785  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+   7. reg 1346 Spanish  dest 0x477358  próx 0x4C4FD0  FF0A00 0x47741B  msg   198  pad 318386  cnt 3449  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+   8. reg 2208 English  dest 0x48AFFC  próx 0x4D704C  FF0A00 0x48B038  msg    63  pad 311313  cnt 3449  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+   9. reg  148 German   dest 0x3E4EF8  próx 0x4251E0  FF0A00 0x3E4F4F  msg    90  pad 262798  cnt 2721  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+  10. reg 2208 French   dest 0x49E9E4  próx 0x4D7CE4  FF0A00 0x49EA2D  msg    76  pad 234164  cnt 2621  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+  11. reg  148 French   dest 0x3E1E2C  próx 0x408FC8  FF0A00 0x3E1E70  msg    71  pad 160085  cnt 1685  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+  12. reg 2208 German   dest 0x4B1EA0  próx 0x4D8900  FF0A00 0x4B1EF0  msg    83  pad 158221  cnt 1793  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+  13. reg 2208 Italian  dest 0x4C4F80  próx 0x4D94C8  FF0A00 0x4C4FCA  msg    77  pad  83195  cnt 965  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO]
+  14. reg  148 English  dest 0x3DE608  próx 0x3EB1E8  FF0A00 0x3DE645  msg    64  pad  52128  cnt 649  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+  15. reg 2242 Spanish  dest 0x4DAA54  próx 0x4E7430  FF0A00 0x4DAA8E  msg    61  pad  51615  cnt 577  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+  16. reg 2242 Italian  dest 0x4DA000  próx 0x4E42C8  FF0A00 0x4DA041  msg    68  pad  41604  cnt 467  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+  17. reg 2242 German   dest 0x4D948C  próx 0x4E1258  FF0A00 0x4D94C4  msg    59  pad  32145  cnt 357  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+  18. reg 2242 French   dest 0x4D88C4  próx 0x4DDF24  FF0A00 0x4D88FC  msg    59  pad  22053  cnt 247  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+  19. reg 2208 Spanish  dest 0x4D6FFC  próx 0x4DA044  FF0A00 0x4D7047  msg    78  pad  12282  cnt 137  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+  20. reg 2242 English  dest 0x4D7C9C  próx 0x4DAA94  FF0A00 0x4D7CDE  msg    69  pad  11699  cnt 137  [MULTI_FF0A00, OUTRO_DEST_NO_INTERVALO, PADDING_COM_DADOS]
+
+==========================================================================================
+LISTA DE ANOMALIAS POR TIPO (até 200 por tipo)
+==========================================================================================
+  MULTI_FF0A00: 20  — mais de um FF 0A 00 dentro de [destino, próximo destino)
+    reg  148 English  @0x4EB1A4 dest 0x3DE608 próx 0x3EB1E8 FF0A00 0x3DE645 pad 52128 cnt 649
+    reg  148 French   @0x4EB1A8 dest 0x3E1E2C próx 0x408FC8 FF0A00 0x3E1E70 pad 160085 cnt 1685
+    reg  148 German   @0x4EB1AC dest 0x3E4EF8 próx 0x4251E0 FF0A00 0x3E4F4F pad 262798 cnt 2721
+    reg  148 Italian  @0x4EB1B0 dest 0x3E81B8 próx 0x4410D0 FF0A00 0x3E8204 pad 364233 cnt 3757
+    reg  148 Spanish  @0x4EB1B4 dest 0x3EB1A0 próx 0x45D048 FF0A00 0x3EB1E2 pad 466531 cnt 4793
+    reg 1346 English  @0x4F0F3C dest 0x408F14 próx 0x477420 FF0A00 0x408FC4 pad 451673 cnt 4793
+    reg 1346 French   @0x4F0F40 dest 0x42511C próx 0x48B03C FF0A00 0x4251DB pad 417374 cnt 4457
+    reg 1346 German   @0x4F0F44 dest 0x440FD0 próx 0x49EA30 FF0A00 0x4410CA pad 383331 cnt 4121
+    reg 1346 Italian  @0x4F0F48 dest 0x45CF84 próx 0x4B1EF4 FF0A00 0x45D042 pad 347823 cnt 3785
+    reg 1346 Spanish  @0x4F0F4C dest 0x477358 próx 0x4C4FD0 FF0A00 0x47741B pad 318386 cnt 3449
+    reg 2208 English  @0x4F5294 dest 0x48AFFC próx 0x4D704C FF0A00 0x48B038 pad 311313 cnt 3449
+    reg 2208 French   @0x4F5298 dest 0x49E9E4 próx 0x4D7CE4 FF0A00 0x49EA2D pad 234164 cnt 2621
+    reg 2208 German   @0x4F529C dest 0x4B1EA0 próx 0x4D8900 FF0A00 0x4B1EF0 pad 158221 cnt 1793
+    reg 2208 Italian  @0x4F52A0 dest 0x4C4F80 próx 0x4D94C8 FF0A00 0x4C4FCA pad 83195 cnt 965
+    reg 2208 Spanish  @0x4F52A4 dest 0x4D6FFC próx 0x4DA044 FF0A00 0x4D7047 pad 12282 cnt 137
+    reg 2242 English  @0x4F553C dest 0x4D7C9C próx 0x4DAA94 FF0A00 0x4D7CDE pad 11699 cnt 137
+    reg 2242 French   @0x4F5540 dest 0x4D88C4 próx 0x4DDF24 FF0A00 0x4D88FC pad 22053 cnt 247
+    reg 2242 German   @0x4F5544 dest 0x4D948C próx 0x4E1258 FF0A00 0x4D94C4 pad 32145 cnt 357
+    reg 2242 Italian  @0x4F5548 dest 0x4DA000 próx 0x4E42C8 FF0A00 0x4DA041 pad 41604 cnt 467
+    reg 2242 Spanish  @0x4F554C dest 0x4DAA54 próx 0x4E7430 FF0A00 0x4DAA8E pad 51615 cnt 577
+  PADDING_COM_DADOS: 7  — padding > 0 com bytes diferentes de 00 e de FF
+    reg  148 English  @0x4EB1A4 dest 0x3DE608 próx 0x3EB1E8 FF0A00 0x3DE645 pad 52128 cnt 649
+    reg 2208 Spanish  @0x4F52A4 dest 0x4D6FFC próx 0x4DA044 FF0A00 0x4D7047 pad 12282 cnt 137
+    reg 2242 English  @0x4F553C dest 0x4D7C9C próx 0x4DAA94 FF0A00 0x4D7CDE pad 11699 cnt 137
+    reg 2242 French   @0x4F5540 dest 0x4D88C4 próx 0x4DDF24 FF0A00 0x4D88FC pad 22053 cnt 247
+    reg 2242 German   @0x4F5544 dest 0x4D948C próx 0x4E1258 FF0A00 0x4D94C4 pad 32145 cnt 357
+    reg 2242 Italian  @0x4F5548 dest 0x4DA000 próx 0x4E42C8 FF0A00 0x4DA041 pad 41604 cnt 467
+    reg 2242 Spanish  @0x4F554C dest 0x4DAA54 próx 0x4E7430 FF0A00 0x4DAA8E pad 51615 cnt 577
+
+==========================================================================================
+OBSERVAÇÃO FINAL (sem interpretação)
+==========================================================================================
+  11915/11935 ponteiros ( 99.8%) sem nenhuma anomalia de peso > 0.
+  Este relatório só mede bytes e ponteiros; não prova que FF 0A 00 seja o terminador
+  de mensagem em todo o jogo, nem explica o conteúdo do padding.

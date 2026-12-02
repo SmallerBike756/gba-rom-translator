@@ -1,0 +1,169 @@
+==============================================================================
+ROM
+==============================================================================
+  arquivo : /sdcard/Download/Mario & Luigi - Superstar Saga (Europe) (En,Fr,De,Es,It).gba
+  tamanho : 16,777,216 bytes (16.00 MB)
+  CRC32   : 170CC574
+  título  : 'MARIO&LUIGIP'   código: 'A88P'   maker: '01'   versão: 0
+  byte fixo 0xB2 = 0x96 (ok, cabeçalho GBA plausível)
+
+==============================================================================
+DESTINOS DOS REGISTROS — tabela em 0x004EA614, stride 0x14
+==============================================================================
+
+REGISTRO #0  @0x4EA614
+  +00  valor 0x083DB050  ->  offset ROM 0x3DB050
+       distância até o próximo destino deste registro: 0x3840 (14400 bytes)
+       mesmo slot no registro #1: 0x3DB0B4 (delta +100)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003DB050  16 05 FF 0B 01 53 6F 2E 2E 2E 20 49 27 6C 6C 20  |.....So... I'll |
+         003DB060  74 65 61 63 68 20 79 6F 75 20 FF 2B 68 6F 77 20  |teach you .+how |
+         003DB070  74 6F 20 66 69 67 68 74 FF 00 61 73 20 61 20 70  |to fight..as a p|
+         003DB080  61 69 72 FF 20 21 FF 00 FF 11 00 FF 03 FF 35 FF  |air. !........5.|
+         003DB090  03 FF 04 FF 6E 50 6C 65 61 73 65 20 64 6F 20 FF  |....nPlease do .|
+         003DB0A0  03 FF 04 FF 6E 4E 6F 20 74 68 61 6E 6B 73 FF 11  |....nNo thanks..|
+  +04  valor 0x083DE890  ->  offset ROM 0x3DE890
+       distância até o próximo destino deste registro: 0x3808 (14344 bytes)
+       mesmo slot no registro #1: 0x3DE900 (delta +112)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003DE890  17 05 FF 0B 01 FF 35 56 6F 75 6C 65 7A 2D 76 6F  |......5Voulez-vo|
+         003DE8A0  75 73 20 63 6F 6E 6E 61 EE 74 72 65 20 6C 65 73  |us conna.tre les|
+         003DE8B0  20 72 E8 67 6C 65 73 FF 00 64 75 20 FF 2B 63 6F  | r.gles..du .+co|
+         003DE8C0  6D 62 61 74 20 65 6E 20 64 75 6F FF 20 3F FF 00  |mbat en duo. ?..|
+         003DE8D0  FF 11 00 FF 03 FF 04 FF 6E 47 E9 6E 69 61 6C 2C  |........nG.nial,|
+         003DE8E0  20 6D 65 72 63 69 21 20 FF 03 FF 04 FF 6E 4E 6F  | merci! .....nNo|
+  +08  valor 0x083E2098  ->  offset ROM 0x3E2098
+       distância até o próximo destino deste registro: 0x30E8 (12520 bytes)
+       mesmo slot no registro #1: 0x3E2108 (delta +112)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003E2098  16 05 FF 0B 01 FF 35 FF 34 49 63 68 20 62 72 69  |......5.4Ich bri|
+         003E20A8  6E 67 65 20 65 75 63 68 20 62 65 69 2C 20 FF 2B  |nge euch bei, .+|
+         003E20B8  77 69 65 20 69 68 72 FF 00 61 6C 73 20 50 61 61  |wie ihr..als Paa|
+         003E20C8  72 20 6B E4 6D 70 66 74 FF 20 2E FF 00 FF 11 00  |r k.mpft. ......|
+         003E20D8  FF 03 FF 04 FF 6E 4F 68 2C 20 74 6F 6C 6C 21 20  |.....nOh, toll! |
+         003E20E8  FF 03 FF 04 FF 6E 4D 75 73 73 20 6E 69 63 68 74  |.....nMuss nicht|
+  +0C  valor 0x083E5180  ->  offset ROM 0x3E5180
+       distância até o próximo destino deste registro: 0x3280 (12928 bytes)
+       mesmo slot no registro #1: 0x3E51EC (delta +108)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003E5180  14 05 FF 0B 01 FF 35 56 69 20 69 6E 73 65 67 6E  |......5Vi insegn|
+         003E5190  6F 20 6C 65 20 FF 2B 74 65 63 6E 69 63 68 65 20  |o le .+tecniche |
+         003E51A0  70 65 72 20 6C 61 FF 00 62 61 74 74 61 67 6C 69  |per la..battagli|
+         003E51B0  61 20 61 20 64 75 65 FF 20 21 FF 00 FF 11 00 FF  |a a due. !......|
+         003E51C0  03 FF 04 FF 6E 53 EC 2C 20 70 65 72 20 66 61 76  |....nS., per fav|
+         003E51D0  6F 72 65 FF 03 FF 04 FF 6E 4E 6F 2C 20 67 72 61  |ore.....nNo, gra|
+  +10  valor 0x083E8400  ->  offset ROM 0x3E8400
+       (é o último destino em ordem crescente neste registro)
+       mesmo slot no registro #1: 0x3E8468 (delta +104)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003E8400  17 05 FF 0B 01 FF 35 BF 51 75 65 72 E9 69 73 20  |......5.Quer.is |
+         003E8410  71 75 65 20 6F 73 20 65 6E 73 65 F1 65 20 FF 2B  |que os ense.e .+|
+         003E8420  74 E9 63 6E 69 63 61 73 FF 00 70 61 72 61 20 6C  |t.cnicas..para l|
+         003E8430  61 73 20 62 61 74 61 6C 6C 61 73 20 65 6E 20 70  |as batallas en p|
+         003E8440  61 72 65 6A 61 FF 20 3F FF 00 FF 11 00 FF 03 FF  |areja. ?........|
+         003E8450  35 FF 03 FF 04 FF 6E 53 ED 20 FF 03 FF 04 FF 6E  |5.....nS. .....n|
+
+REGISTRO #1  @0x4EA628
+  +00  valor 0x083DB0B4  ->  offset ROM 0x3DB0B4
+       distância até o próximo destino deste registro: 0x384C (14412 bytes)
+       mesmo slot no registro #2: 0x3DB128 (delta +116)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003DB0B4  18 05 FF 0B 01 41 6C 6C 20 72 69 67 68 74 2C 20  |.....All right, |
+         003DB0C4  62 75 74 20 69 74 27 73 20 6E 6F 74 20 6D 79 20  |but it's not my |
+         003DB0D4  66 61 75 6C 74 20 69 66 FF 00 79 6F 75 20 67 65  |fault if..you ge|
+         003DB0E4  74 20 69 6E 20 68 6F 74 20 77 61 74 65 72 20 6C  |t in hot water l|
+         003DB0F4  61 74 65 72 20 62 65 63 61 75 73 65 FF 00 79 6F  |ater because..yo|
+         003DB104  75 20 74 68 69 6E 6B 20 79 6F 75 20 6B 6E 6F 77  |u think you know|
+  +04  valor 0x083DE900  ->  offset ROM 0x3DE900
+       distância até o próximo destino deste registro: 0x3808 (14344 bytes)
+       mesmo slot no registro #2: 0x3DE95C (delta +92)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003DE900  14 05 FF 0B 01 FF 35 54 72 E8 73 20 62 69 65 6E  |......5Tr.s bien|
+         003DE910  2C 20 6D 61 69 73 20 6E 65 20 76 65 6E 65 7A 20  |, mais ne venez |
+         003DE920  70 61 73 FF 00 76 6F 75 73 20 70 6C 61 69 6E 64  |pas..vous plaind|
+         003DE930  72 65 20 61 70 72 E8 73 20 73 69 20 76 6F 75 73  |re apr.s si vous|
+         003DE940  20 FF 00 EA 74 65 73 20 65 6E 20 64 69 66 66 69  | ...tes en diffi|
+         003DE950  63 75 6C 74 E9 2E FF 11 01 FF 0A 00 17 03 FF 0B  |cult............|
+  +08  valor 0x083E2108  ->  offset ROM 0x3E2108
+       distância até o próximo destino deste registro: 0x30E4 (12516 bytes)
+       mesmo slot no registro #2: 0x3E2154 (delta +76)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003E2108  17 03 FF 0B 01 FF 35 4E 61 20 67 75 74 2E 20 49  |......5Na gut. I|
+         003E2118  68 72 20 6D FC 73 73 74 20 73 65 6C 62 73 74 20  |hr m.sst selbst |
+         003E2128  77 69 73 73 65 6E 2C FF 00 77 61 73 20 64 61 73  |wissen,..was das|
+         003E2138  20 42 65 73 74 65 20 66 FC 72 20 65 75 63 68 20  | Beste f.r euch |
+         003E2148  69 73 74 2E 2E 2E FF 11 01 FF 0A 00 0D 03 FF 0B  |ist.............|
+         003E2158  01 FF 35 FF 34 FF 41 FF 25 46 61 73 73 20 7A 65  |..5.4.A.%Fass ze|
+  +0C  valor 0x083E51EC  ->  offset ROM 0x3E51EC
+       distância até o próximo destino deste registro: 0x327C (12924 bytes)
+       mesmo slot no registro #2: 0x3E521C (delta +48)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003E51EC  18 02 FF 0B 01 FF 35 56 61 20 62 65 6E 65 2C 20  |......5Va bene, |
+         003E51FC  6D 61 20 70 6F 69 20 6E 6F 6E 20 76 69 20 6C 61  |ma poi non vi la|
+         003E520C  6D 65 6E 74 61 74 65 21 FF 11 01 FF 0A 00 00 00  |mentate!........|
+         003E521C  13 03 FF 0B 01 FF 35 FF 41 FF 25 56 6F 6C 65 74  |......5.A.%Volet|
+         003E522C  65 20 64 69 73 74 72 75 67 67 65 72 65 20 69 6C  |e distruggere il|
+         003E523C  20 62 61 72 69 6C 65 3F FF 00 FF 11 00 20 FF 03  | barile?..... ..|
+  +10  valor 0x083E8468  ->  offset ROM 0x3E8468
+       (é o último destino em ordem crescente neste registro)
+       mesmo slot no registro #2: 0x3E8494 (delta +44)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003E8468  15 02 FF 0B 01 FF 35 56 61 6C 65 2C 20 70 65 72  |......5Vale, per|
+         003E8478  6F 20 6C 75 65 67 6F 20 6E 6F 20 6D 65 20 6C 6C  |o luego no me ll|
+         003E8488  6F 72 E9 69 73 2E FF 11 01 FF 0A 00 12 03 FF 0B  |or.is...........|
+         003E8498  01 FF 35 FF 41 FF 25 BF 51 75 69 65 72 65 73 20  |..5.A.%.Quieres |
+         003E84A8  72 6F 6D 70 65 72 20 65 6C 20 62 61 72 72 69 6C  |romper el barril|
+         003E84B8  3F FF 00 FF 11 00 FF 03 FF 35 FF 03 FF 04 FF 6E  |?........5.....n|
+
+REGISTRO #50  @0x4EA9FC
+  +00  valor 0x083DC45C  ->  offset ROM 0x3DC45C
+       distância até o próximo destino deste registro: 0x3768 (14184 bytes)
+       mesmo slot no registro #51: 0x3DC558 (delta +252)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003DC45C  17 05 FF 0B 01 FF 0B 01 59 65 61 68 2C 20 73 6F  |........Yeah, so|
+         003DC46C  2C 20 49 20 72 65 63 65 6E 74 6C 79 20 72 65 74  |, I recently ret|
+         003DC47C  75 72 6E 65 64 FF 00 66 72 6F 6D 20 61 20 72 65  |urned..from a re|
+         003DC48C  61 6C 6C 79 20 6E 69 63 65 20 74 72 69 70 20 74  |ally nice trip t|
+         003DC49C  6F 20 74 68 65 FF 00 42 65 61 6E 62 65 61 6E 20  |o the..Beanbean |
+         003DC4AC  4B 69 6E 67 64 6F 6D 2E FF 11 00 FF 01 00 FF 0B  |Kingdom.........|
+  +04  valor 0x083DFBC4  ->  offset ROM 0x3DFBC4
+       distância até o próximo destino deste registro: 0x35F0 (13808 bytes)
+       mesmo slot no registro #51: 0x3DFC84 (delta +192)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003DFBC4  17 05 FF 0B 01 FF 35 FF 0B 01 49 6C 20 79 20 61  |......5...Il y a|
+         003DFBD4  20 70 65 75 20 64 65 20 74 65 6D 70 73 2C FF 00  | peu de temps,..|
+         003DFBE4  6E 6F 75 73 20 73 6F 6D 6D 65 73 20 61 6C 6C E9  |nous sommes all.|
+         003DFBF4  73 20 61 75 FF 11 00 FF 01 00 FF 0B 01 FF 35 52  |s au..........5R|
+         003DFC04  6F 79 61 75 6D 65 20 64 65 20 56 E9 67 E9 73 69  |oyaume de V.g.si|
+         003DFC14  61 21 FF 00 49 6C 20 79 20 61 76 61 69 74 20 62  |a!..Il y avait b|
+  +08  valor 0x083E31B4  ->  offset ROM 0x3E31B4
+       distância até o próximo destino deste registro: 0x30B0 (12464 bytes)
+       mesmo slot no registro #51: 0x3E3268 (delta +180)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003E31B4  18 05 FF 0B 01 FF 35 FF 0B 01 49 63 68 20 77 61  |......5...Ich wa|
+         003E31C4  72 20 65 72 73 74 20 76 6F 72 20 6B 75 72 7A 65  |r erst vor kurze|
+         003E31D4  6D 20 61 75 66 FF 00 52 65 69 73 65 6E 20 69 6E  |m auf..Reisen in|
+         003E31E4  20 42 6F 68 6E 65 6E 6C 61 6E 64 21 FF 11 00 FF  | Bohnenland!....|
+         003E31F4  01 00 FF 0B 01 FF 35 44 69 65 20 4C 61 63 68 62  |......5Die Lachb|
+         003E3204  65 72 67 65 20 75 6E 64 20 64 65 72 20 47 72 69  |erge und der Gri|
+  +0C  valor 0x083E6264  ->  offset ROM 0x3E6264
+       distância até o próximo destino deste registro: 0x31C0 (12736 bytes)
+       mesmo slot no registro #51: 0x3E6358 (delta +244)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003E6264  16 05 FF 0B 01 FF 35 FF 0B 01 54 6F 72 6E 6F 20  |......5...Torno |
+         003E6274  70 72 6F 70 72 69 6F 20 6F 72 61 FF 00 64 61 6C  |proprio ora..dal|
+         003E6284  20 52 65 67 6E 6F 20 64 69 20 46 61 67 69 6F 6C  | Regno di Fagiol|
+         003E6294  61 6E 64 69 61 2E FF 11 00 FF 01 00 FF 0B 01 FF  |andia...........|
+         003E62A4  35 48 6F 20 76 69 73 74 6F 20 69 6C 61 72 69 20  |5Ho visto ilari |
+         003E62B4  6D 6F 6E 74 61 67 6E 65 2C FF 00 67 68 69 67 6E  |montagne,..ghign|
+  +10  valor 0x083E9424  ->  offset ROM 0x3E9424
+       (é o último destino em ordem crescente neste registro)
+       mesmo slot no registro #51: 0x3E9510 (delta +236)
+       primeiros 96 bytes (hex | ASCII; "." = byte não imprimível):
+         003E9424  19 05 FF 0B 01 FF 35 FF 0B 01 48 61 63 65 20 70  |......5...Hace p|
+         003E9434  6F 63 6F 20 68 69 63 65 20 75 6E 20 76 69 61 6A  |oco hice un viaj|
+         003E9444  65 20 61 6C FF 00 52 65 69 6E 6F 20 4A 75 64 ED  |e al..Reino Jud.|
+         003E9454  61 2E FF 11 00 FF 01 00 FF 0B 01 FF 35 A1 45 73  |a...........5.Es|
+         003E9464  20 6D 75 79 20 67 72 61 63 69 6F 73 6F 21 20 A1  | muy gracioso! .|
+         003E9474  56 69 73 69 74 E9 20 6C 61 FF 00 4D 6F 6E 74 61  |Visit. la..Monta|
+

@@ -1,0 +1,84 @@
+==============================================================================
+ROM
+==============================================================================
+  arquivo : /sdcard/Download/Mario & Luigi - Superstar Saga (Europe) (En,Fr,De,Es,It).gba
+  tamanho : 16,777,216 bytes (16.00 MB)
+  CRC32   : 170CC574
+  título  : 'MARIO&LUIGIP'   código: 'A88P'   maker: '01'   versão: 0
+  byte fixo 0xB2 = 0x96 (ok, cabeçalho GBA plausível)
+
+==============================================================================
+TABELA A: 0x004E8B44   (10 registros de 0x14 bytes lidos)
+==============================================================================
+  campos: valor_bruto->offset_ROM  |  zero / nao-ptr / alem-ROM = inválido
+  #0  @0x4E8B44  6F746E75:nao-ptr   6E652073:nao-ptr   6F4C00FF:nao-ptr   61422073:nao-ptr   6C697272:nao-ptr 
+  #1  @0x4E8B58  70207365:nao-ptr   20617261:nao-ptr   FF726573:nao-ptr   73696D00:nao-ptr   63657320:nao-ptr 
+  #2  @0x4E8B6C  65636175:nao-ptr   11FF2E73:nao-ptr   0001FF00:nao-ptr   FF010BFF:nao-ptr   FF03FF35:nao-ptr 
+  #3  @0x4E8B80  51BF010B:nao-ptr   E9726575:nao-ptr   70207369:nao-ptr   61626F72:nao-ptr   00FF3F72:nao-ptr 
+  #4  @0x4E8B94  FF34FF20:nao-ptr   FF04FF03:nao-ptr   FFED536E:nao-ptr   34FF2000:nao-ptr   04FF03FF:nao-ptr 
+  #5  @0x4E8BA8  6F4E6EFF:nao-ptr   FF2000FF:nao-ptr   FF03FF34:nao-ptr   506EFF04:nao-ptr   74636172:nao-ptr 
+  #6  @0x4E8BBC  72616369:nao-ptr   FF2000FF:nao-ptr   FF03FF34:nao-ptr   496EFF04:nao-ptr   7274736E:nao-ptr 
+  #7  @0x4E8BD0  69636375:nao-ptr   73656E6F:nao-ptr   FF0111FF:nao-ptr   0000000A:nao-ptr   0BFF0615:nao-ptr 
+  #8  @0x4E8BE4  FF35FF01:nao-ptr   010BFF03:nao-ptr   657551BF:nao-ptr   7369E972:nao-ptr   67756A20:nao-ptr 
+  #9  @0x4E8BF8  61207261:nao-ptr   736F4C20:nao-ptr   72614220:nao-ptr   656C6972:nao-ptr   00FF3F73:nao-ptr 
+
+  Resumo
+    campos válidos por slot : +00:0/10  +04:0/10  +08:0/10  +0C:0/10  +10:0/10
+    registros com 5/5 válidos : 0/10
+    crescente entre registros (por slot): +00:0/0  +04:0/0  +08:0/0  +0C:0/0  +10:0/0
+    destinos alinhados a 4 bytes        : +00:0  +04:0  +08:0  +0C:0  +10:0
+    fração de destinos com >= 4 bytes ASCII imprimíveis seguidos nos primeiros 32 bytes (dica de "parece texto"):
+      +00: n/a  +04: n/a  +08: n/a  +0C: n/a  +10: n/a
+    extensão: 0 registro(s) completo(s) consecutivo(s) a partir daqui, 0 antes daqui
+
+==============================================================================
+TABELA B: 0x004EA614   (10 registros de 0x14 bytes lidos)
+==============================================================================
+  campos: valor_bruto->offset_ROM  |  zero / nao-ptr / alem-ROM = inválido
+  #0  @0x4EA614  083DB050->0x3DB050  083DE890->0x3DE890  083E2098->0x3E2098  083E5180->0x3E5180  083E8400->0x3E8400
+  #1  @0x4EA628  083DB0B4->0x3DB0B4  083DE900->0x3DE900  083E2108->0x3E2108  083E51EC->0x3E51EC  083E8468->0x3E8468
+  #2  @0x4EA63C  083DB128->0x3DB128  083DE95C->0x3DE95C  083E2154->0x3E2154  083E521C->0x3E521C  083E8494->0x3E8494
+  #3  @0x4EA650  083DB16C->0x3DB16C  083DE9AC->0x3DE9AC  083E2190->0x3E2190  083E5264->0x3E5264  083E84DC->0x3E84DC
+  #4  @0x4EA664  083DB21C->0x3DB21C  083DEA54->0x3DEA54  083E2220->0x3E2220  083E52F4->0x3E52F4  083E8578->0x3E8578
+  #5  @0x4EA678  083DB244->0x3DB244  083DEA78->0x3DEA78  083E2244->0x3E2244  083E5324->0x3E5324  083E85A0->0x3E85A0
+  #6  @0x4EA68C  083DB270->0x3DB270  083DEAA8->0x3DEAA8  083E2270->0x3E2270  083E535C->0x3E535C  083E85D0->0x3E85D0
+  #7  @0x4EA6A0  083DB37C->0x3DB37C  083DEBB8->0x3DEBB8  083E236C->0x3E236C  083E5460->0x3E5460  083E86C8->0x3E86C8
+  #8  @0x4EA6B4  083DB3E0->0x3DB3E0  083DEC0C->0x3DEC0C  083E23B4->0x3E23B4  083E54A4->0x3E54A4  083E8708->0x3E8708
+  #9  @0x4EA6C8  083DB408->0x3DB408  083DEC40->0x3DEC40  083E23E0->0x3E23E0  083E54CC->0x3E54CC  083E8738->0x3E8738
+
+  Resumo
+    campos válidos por slot : +00:10/10  +04:10/10  +08:10/10  +0C:10/10  +10:10/10
+    registros com 5/5 válidos : 10/10
+      destinos todos distintos : 10   com destino repetido: 0
+      slots em ordem crescente (+00<+04<...): 10
+    crescente entre registros (por slot): +00:9/9  +04:9/9  +08:9/9  +0C:9/9  +10:9/9
+    destinos alinhados a 4 bytes        : +00:10  +04:10  +08:10  +0C:10  +10:10
+    fração de destinos com >= 4 bytes ASCII imprimíveis seguidos nos primeiros 32 bytes (dica de "parece texto"):
+      +00:1.00  +04:1.00  +08:1.00  +0C:1.00  +10:1.00
+    extensão: 2387 registro(s) completo(s) consecutivo(s) a partir daqui, 47 antes daqui
+
+==============================================================================
+COMPARAÇÃO
+==============================================================================
+  B - A = 0x1AD0 (+6864 bytes)   (B - A) mod 0x14 = 0x4
+    -> fases diferentes: A e B NÃO caem na mesma grade de registros; não podem ser a mesma tabela lida com o mesmo stride.
+  região completa contígua de A : 0x4E8B44 - 0x4E8B44 (0 reg.)
+  região completa contígua de B : 0x4EA614 - 0x4F6090 (2387 reg.)
+    -> as regiões não se sobrepõem.
+
+  Perfil lado a lado (A | B)
+    registros completos          0/10                       | 10/10
+    destinos todos distintos     0                          | 10
+    com destino repetido         0                          | 0
+    slots crescentes no reg.     0                          | 10
+    extensão (reg. completos)    0                          | 2387
+    válidos por slot             0/0/0/0/0                  | 10/10/10/10/10
+    parece texto, fração/slot    -/-/-/-/-                  | 1.00/1.00/1.00/1.00/1.00
+
+  Leitura (heurística, não é prova):
+    A parece tabela de 5 campos-ponteiro para texto? NAO
+    B parece tabela de 5 campos-ponteiro para texto? SIM
+    -> só B tem o perfil esperado.
+
+  Nota: "parece texto" é só uma dica (trecho ASCII legível); o encoding do jogo pode ser outro e comandos FF xx não foram interpretados.
+

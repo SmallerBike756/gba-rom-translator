@@ -1,0 +1,283 @@
+
+====================================================================================================
+1. CABEÇALHO
+====================================================================================================
+  ROM      : Mario & Luigi - Superstar Saga (Europe) (En,Fr,De,Es,It).gba   16,777,216 bytes   CRC32 170CC574
+  perfil   : mario_luigi_ss_europe   terminador FF0A00   slots: English, French, German, Italian, Spanish
+  mensagens: 11935 (registro, idioma)   registros na tabela: 2387   bytes de mensagem (sem terminador): 1,054,510
+  codec de referência para "texto" x "raw": com .tbl (minha.tbl)
+  [codec .tbl] byte(s) mapeado(s) para { ou } tratados como raw: 0x7B, 0x7D
+  Medido: nada nesta lista é interpretação; rótulos "aparente" são observações.
+
+====================================================================================================
+2. BYTES 0x80-0xFF NAS MENSAGENS (independente de codec) e como cada codec os decodifica
+====================================================================================================
+  codec: com .tbl (minha.tbl).   "Latin-1" é só referência (hipótese).   raw: após-FF / isolado entre texto / outro
+  (o byte 0xFF não entra nesta tabela: é medido na seção 4)
+  byte Lat1  .tbl   total     Eng    Fre    Ger    Ita    Spa   texto    raw  após-FF isolado  outro
+    82    ·     -      26       5      5      5      6      5       0     26        0       0     26
+    97    ·     -      28       0      0      0      0     28       0     28        0      14     14
+    9C    ·     œ      13       0     13      0      0      0      13      0        0       0      0
+    A1    ¡     ¡    1915       0      0      0      0   1915    1915      0        0       0      0
+    AA    ª     ª       4       0      0      0      0      4       4      0        0       0      0
+    B4    ´     -      10       2      2      2      2      2       0     10        0       0     10
+    BA    º     º       8       0      0      0      8      0       8      0        0       0      0
+    BF    ¿     ¿     570       0      0      0      0    570     570      0        0       0      0
+    C1    Á     Á       6       0      0      0      0      6       6      0        0       0      0
+    C4    Ä     Ä      15       0      0     15      0      0      15      0        0       0      0
+    C7    Ç     Ç      25       0     25      0      0      0      25      0        0       0      0
+    C8    È     È      80       0      0      0     80      0      80      0        0       0      0
+    C9    É     É      55       0      1      0      0     54      55      0        0       0      0
+    CD    Í     Í       5       0      0      0      0      5       5      0        0       0      0
+    D1    Ñ     Ñ      11       0      0      0      0     11      11      0        0       0      0
+    D3    Ó     Ó       3       0      0      0      0      3       3      0        0       0      0
+    D4    Ô     Ô       1       0      1      0      0      0       1      0        0       0      0
+    D6    Ö     Ö       3       0      0      3      0      0       3      0        0       0      0
+    DA    Ú     Ú       3       0      0      0      0      3       3      0        0       0      0
+    DC    Ü     Ü      31       0      0     31      0      0      31      0        0       0      0
+    DF    ß     ß     134       0      0    134      0      0     134      0        0       0      0
+    E0    à     à     781       0    523      0    258      0     781      0        0       0      0
+    E1    á     á     785       0      0      0      0    785     785      0        0       0      0
+    E2    â     â     106       0    106      0      0      0     106      0        0       0      0
+    E4    ä     ä     632       0      0    632      0      0     632      0        0       0      0
+    E7    ç     ç      99       0     99      0      0      0      99      0        0       0      0
+    E8    è     è     846       0    388      0    458      0     846      0        0       0      0
+    E9    é     é    3334       0   2317     26     46    945    3334      0        0       0      0
+    EA    ê     ê     338       0    338      0      0      0     338      0        0       0      0
+    EB    ë     ë       3       0      3      0      0      0       3      0        0       0      0
+    EC    ì     ì     241       0      0      0    241      0     241      0        0       0      0
+    ED    í     í    1240       0      0      0      0   1240    1240      0        0       0      0
+    EE    î     î     147       0    147      0      0      0     147      0        0       0      0
+    EF    ï     ï       3       0      3      0      0      0       3      0        0       0      0
+    F1    ñ     ñ     287       0      0      0      0    287     287      0        0       0      0
+    F2    ò     ò     159       0      0      0    159      0     159      0        0       0      0
+    F3    ó     ó     616       0      0      0      0    616     616      0        0       0      0
+    F4    ô     ô      89       0     89      0      0      0      89      0        0       0      0
+    F6    ö     ö     488       0      0    488      0      0     488      0        0       0      0
+    F9    ù     ù     153       0     35      0    118      0     153      0        0       0      0
+    FA    ú     ú     132       0      0      0      0    132     132      0        0       0      0
+    FB    û     û      55       0     55      0      0      0      55      0        0       0      0
+    FC    ü     ü     887       0      0    883      0      4     887      0        0       0      0
+  bytes >= 0x80 distintos usados nas mensagens: 43   ocorrências: 14,367
+  mapeados na .tbl e NUNCA usados nas mensagens: -
+  usados nas mensagens e NÃO mapeados (viram raw): 82(26) 97(28) B4(10)
+  concordância .tbl x Latin-1 nos bytes >= 0xA0 usados: 39 iguais, 0 diferentes
+
+====================================================================================================
+3. COMPARAÇÃO "SEM .tbl" x "COM .tbl" (e com a regra FF opaco, só simulada aqui)
+====================================================================================================
+  codec                           partes raw  bytes raw  chars texto  msgs sem raw
+  ASCII (sem .tbl)                    74,296    242,919      811,591             0
+  ASCII + FF opaco (simulação)        64,207    271,453      783,057             0
+  .tbl                                61,395    228,616      825,894             0
+  .tbl + FF opaco (simulação)         52,747    257,150      797,360             0
+  sequências raw mais frequentes — ASCII (sem .tbl):
+     FF00:14525, FF1101:10396, FF:9174, FF1100FF0100FF0B01FF:4259, E9:3161, FF0B01:1443, A1:1388, FF03FF04FF:1208, ED:1166, FF00FF:1153, FC:857, E8:769
+  sequências raw mais frequentes — ASCII + FF opaco (simulação):
+     FF00:14049, FF1101:10351, E9:3152, FF20:2477, FF1100FF0100FF0B01FF35:2323, FF2B:1939, ED:1166, FC:857, FF1100FF0100FF0B01FF35FF0B01:765, E8:764, E1:727, FF03FF04FF6E:679
+  sequências raw mais frequentes — .tbl:
+     FF00:15242, FF1101:10421, FF:9246, FF1100FF0100FF0B01FF:4269, FF0B01:1689, FF03FF04FF:1208, FF00FF:1191, FF1100FF0100FF0B01:620, FF03FF:579, FF0B01FF:571, FF0C:556, 1603FF0B01FF:365
+  sequências raw mais frequentes — .tbl + FF opaco (simulação):
+     FF00:14755, FF1101:10376, FF1100FF0100FF0B01FF35:2597, FF20:2537, FF2B:1950, FF1100FF0100FF0B01FF35FF0B01:908, FF03FF04FF6E:679, FF1100FF0100FF0B01:619, FF0C:555, FF20FF00:424, FF00FF2B:414, FF0C1E:350
+  a .tbl transforma 14,303 bytes raw em texto (12,901 partes raw a menos)
+
+====================================================================================================
+4. O QUE VEM DEPOIS DE CADA FF (X = byte seguinte, Y = byte depois de X)
+====================================================================================================
+  bytes FF nas mensagens: 94,187   (7.89 por mensagem)   FF como ÚLTIMO byte da mensagem: 25
+  (o terminador FF0A00 fica fora das mensagens e não é contado)
+  classes de X sob o codec com .tbl (minha.tbl): controle <0x20: 65,628 (69.7%), texto: 28,534 (30.3%)
+    X ASCII  tbl       n    %FF     Eng    Fre    Ger    Ita    Spa   paridade  Y: fim/FF/texto/ctrl/alto/outro (%)      observação
+   0B     ·    -   20396  21.7%    4074   4086   4035   4075   4126      84.9%    0/  0/  0/100/  0/  0                  Y não é texto: parâmetro aparente (valores 01)
+   00     ·    -   17220  18.3%    3646   3490   3541   3408   3135      43.9%    0/ 10/ 88/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   35     5    5   16562  17.6%     512   4113   3934   3979   4024       0.4%    1/ 35/ 62/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   11     ·    -   16277  17.3%    3296   3267   3227   3235   3252      87.4%    0/  0/  0/100/  0/  0                  Y não é texto: parâmetro aparente (valores 00,01)
+   01     ·    -    5388   5.7%    1066   1106   1062   1067   1087      73.7%    0/  0/  0/100/  0/  0                  Y não é texto: parâmetro aparente (valores 00)
+   20               3714   3.9%     770    733    758    741    712      71.0%    0/ 17/ 82/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   2B     +    +    3002   3.2%     623    593    609    601    576      72.0%    0/  2/ 85/ 12/  0/  0                  misto
+   03     ·    -    2821   3.0%     574    550    563    557    577      86.3%    0/ 86/ 13/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   0C     ·    -    1556   1.7%     314    299    327    306    310      88.6%    0/  1/ 36/ 59/  2/  0                  misto
+   04     ·    -    1412   1.5%     281    281    285    280    285      98.3%    0/100/  0/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   6E     n    n    1412   1.5%     281    281    285    280    285      98.3%    0/  0/ 98/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   41     A    A     904   1.0%     185    177    181    181    180      91.7%    0/100/  0/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   25     %    %     904   1.0%     185    177    181    181    180      91.7%    0/  2/ 95/  2/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   34     4    4     523   0.6%      88     90    165     89     91      15.7%    0/ 84/ 15/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   31     1    1     447   0.5%      89     94     88     85     91      65.1%    0/ 13/ 86/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   33     3    3     440   0.5%      90     78     94     92     86      58.9%    0/ 18/ 81/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   2D     -    -     346   0.4%      67     68     82     66     63      68.8%    0/  0/ 88/ 11/  0/  0                  misto
+   29     )    )     249   0.3%      49     49     61     47     43      61.1%    0/  0/ 90/  9/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   0D     ·    -     249   0.3%      56     52     31     56     54      31.0%    0/  0/  0/100/  0/  0                  Y não é texto: parâmetro aparente (valores 00,01)
+   0F     ·    -     170   0.2%      35     34     34     34     33      90.3%    0/  0/  0/100/  0/  0                  Y não é texto: parâmetro aparente (valores 01,02,03,06)
+   05     ·    -     119   0.1%      23     24     24     24     24      94.7%   66/ 31/  2/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   32     2    2      20   0.0%       4      4      4      4      4     100.0%    0/ 50/ 50/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   0E     ·    -      15   0.0%       3      3      3      3      3     100.0%    0/  0/  0/100/  0/  0                  Y não é texto: parâmetro aparente (valores 06)
+   30     0    0       9   0.0%       2      1      2      2      2      50.0%    0/ 22/ 77/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+   10     ·    -       5   0.0%       1      1      1      1      1     100.0%    0/  0/  0/100/  0/  0                  Y não é texto: parâmetro aparente (valores 05)
+   24     $    $       2   0.0%       2      0      0      0      0       0.0%    0/  0/100/  0/  0/  0                  Y é texto/FF/fim: sem parâmetro aparente
+  X distintos: 26
+
+====================================================================================================
+5. SEQUÊNCIAS FF RECORRENTES E PARIDADE ENTRE OS IDIOMAS
+====================================================================================================
+  FF X Y mais frequentes (Y de texto agrupado como <texto>; Y=-- quando FF X termina a mensagem):
+     FF 0B 01         20396  (21.7% dos FF)
+     FF 00 <texto>    15303  (16.2% dos FF)
+     FF 11 01         10478  (11.1% dos FF)
+     FF 35 <texto>    10422  (11.1% dos FF)
+     FF 35 FF          5921  (6.3% dos FF)
+     FF 11 00          5799  (6.2% dos FF)
+     FF 01 00          5388  (5.7% dos FF)
+     FF 20 <texto>     3072  (3.3% dos FF)
+     FF 2B <texto>     2557  (2.7% dos FF)
+     FF 03 FF          2434  (2.6% dos FF)
+     FF 00 FF          1880  (2.0% dos FF)
+     FF 04 FF          1412  (1.5% dos FF)
+     FF 6E <texto>     1395  (1.5% dos FF)
+     FF 41 FF           904  (1.0% dos FF)
+     FF 25 <texto>      862  (0.9% dos FF)
+     FF 20 FF           642  (0.7% dos FF)
+     FF 0C <texto>      562  (0.6% dos FF)
+     FF 34 FF           444  (0.5% dos FF)
+     FF 0C 1E           421  (0.4% dos FF)
+     FF 03 <texto>      387  (0.4% dos FF)
+     FF 31 <texto>      385  (0.4% dos FF)
+     FF 33 <texto>      357  (0.4% dos FF)
+     FF 2D <texto>      307  (0.3% dos FF)
+     FF 29 <texto>      225  (0.2% dos FF)
+     FF 35 --           206  (0.2% dos FF)
+     FF 0C 0A           166  (0.2% dos FF)
+     FF 0C 05           160  (0.2% dos FF)
+     FF 0D 01           148  (0.2% dos FF)
+     FF 0C 14           146  (0.2% dos FF)
+     FF 2B 01           103  (0.1% dos FF)
+
+  Paridade entre idiomas (registros em que todos os 5 idiomas existem):
+     registros comparados                                      : 2387
+     mesma sequência ORDENADA de X nos 5 idiomas               : 0 (0.0%)
+     mesmo MULTICONJUNTO de X nos 5 idiomas                    : 0 (0.0%)
+     sequência ordenada igual à de English, por idioma        : French=0.2%, German=0.0%, Italian=0.0%, Spanish=0.0%
+     (se FF X fosse texto específico de cada língua, a paridade seria baixa; se for estrutura,
+      tende a ser alta. Linhas de paridade por X estão na tabela da seção 4.)
+
+====================================================================================================
+6. RISCO DE CONFUNDIR FF X COM TEXTO (X mapeado como caractere sob o codec de referência)
+====================================================================================================
+  FF seguidos de byte que o codec trata como TEXTO: 28,534 de 94,187 (30.3%); X distintos: 14
+    X  char  após FF  como texto*  paridade   exemplos (FF X entre [[ ]])
+  * ocorrências do mesmo byte que NÃO vêm logo depois de um FF
+   35   '5'    16562          177      0.4%
+        #0 Eng: {FF} !{FF}{00}{FF}{11}{00}{FF}{03}[[{FF}5]]{FF}{03}{FF}{04}{FF}nPlease d
+        #0 Fre: {17}{05}{FF}{0B}{01}[[{FF}5]]Voulez-vous co
+        #0 Ger: {16}{05}{FF}{0B}{01}[[{FF}5]]{FF}4Ich bringe e
+   20   ' '     3714       107014     71.0%
+        #0 Eng: {00}as a pair[[{FF} ]]!{FF}{00}{FF}{11}{00}{FF}{03}{FF}5{FF}{03}{FF}{04}
+        #0 Fre: bat en duo[[{FF} ]]?{FF}{00}{FF}{11}{00}{FF}{03}{FF}{04}{FF}nGé
+        #0 Ger: aar kämpft[[{FF} ]].{FF}{00}{FF}{11}{00}{FF}{03}{FF}{04}{FF}nOh
+   2B   '+'     3002           67     72.0%
+        #0 Eng: teach you [[{FF}+]]how to fight{FF}{00}
+        #0 Fre: ègles{FF}{00}du [[{FF}+]]combat en duo{FF}
+        #0 Ger: euch bei, [[{FF}+]]wie ihr{FF}{00}als P
+   6E   'n'     1412        42070     98.3%
+        #0 Eng: {11}{00}{FF}{03}{FF}5{FF}{03}{FF}{04}[[{FF}n]]Please do {FF}{03}{FF}{04}
+        #0 Eng: se do {FF}{03}{FF}{04}[[{FF}n]]No thanks{FF}{11}{01}
+        #0 Fre: ?{FF}{00}{FF}{11}{00}{FF}{03}{FF}{04}[[{FF}n]]Génial, merci!
+   41   'A'      904         2837     91.7%
+        #2 Eng: {12}{03}{FF}{0B}{01}[[{FF}A]]{FF}%Want to brea
+        #2 Fre: {FF}{0B}{01}{FF}5{FF}{0B}{01}{FF}5[[{FF}A]]{FF}% Voulez-vous
+        #2 Ger: {0D}{03}{FF}{0B}{01}{FF}5{FF}4[[{FF}A]]{FF}%Fass zertrüm
+   25   '%'      904            1     91.7%
+        #2 Eng: {12}{03}{FF}{0B}{01}{FF}A[[{FF}%]]Want to break 
+        #2 Fre: {01}{FF}5{FF}{0B}{01}{FF}5{FF}A[[{FF}%]] Voulez-vous c
+        #2 Ger: {03}{FF}{0B}{01}{FF}5{FF}4{FF}A[[{FF}%]]Fass zertrümme
+   34   '4'      523           50     15.7%
+        #0 Ger: {16}{05}{FF}{0B}{01}{FF}5[[{FF}4]]Ich bringe euc
+        #2 Ger: {0D}{03}{FF}{0B}{01}{FF}5[[{FF}4]]{FF}A{FF}%Fass zertr
+        #11 Ger: {11}{00}{FF}{01}{00}{FF}{0B}{01}{FF}5[[{FF}4]]Soll ich dir v
+   31   '1'      447          282     65.1%
+        #57 Fre: {FF}{0B}{01}{FF}5{FF}{03}{FF}{0B}{01}[[{FF}1]]AH-ah-ah-ah-ah
+        #60 Spa: {03}{FF}{0B}{01}{FF}5{FF}{03}{FF}5[[{FF}1]]¡Guerreros Bow
+        #61 Eng: {11}{03}{FF}{0B}{01}{FF}5[[{FF}1]]GAAH! Where ar
+   33   '3'      440          128     58.9%
+        #55 Eng: {08}{03}{FF}{0B}{01}{FF}{03}{FF}5[[{FF}3]]Mario!{FF}{0C}<
+        #55 Fre: {01}{FF}5{FF}{03}{FF}5{FF}{0B}{01}[[{FF}3]]Mariooo!{FF}{0C}<
+        #55 Ger: {03}{FF}{0B}{01}{FF}5{FF}{03}{FF}5[[{FF}3]]Maaa-riooh!!!!
+   2D   '-'      346         1859     68.8%
+        #15 Eng: is is the [[{FF}-]]last time{FF} ...
+        #15 Fre: ortable!{FF}{00}[[{FF}-]]Dernière chanc
+        #15 Ger: Jetzt zum [[{FF}-]]allerletzten{FF} 
+   29   ')'      249          150     61.1%
+        #23 Eng: e way, is [[{FF})]]Luigi{FF} {FF}{00}stayi
+        #23 Fre:  dis-moi, [[{FF})]]Luigi{FF}  est re
+        #23 Ger: {03}{FF}{0B}{01}{FF}5Und [[{FF})]]Luigi{FF}  passt 
+   32   '2'       20          249    100.0%
+        #844 Eng: {08}{03}{FF}{0B}{01}{FF}{03}{FF}5[[{FF}2]]{FF}-Mario!{FF}{0C}{1E}{FF}{00}{FF}
+        #844 Eng: !{FF}{0C}{1E}{FF}{00}{FF}{03}{FF}5[[{FF}2]]{FF})Luigi!{FF}{0C}{FF}
+        #844 Fre: {03}{FF}{0B}{01}{FF}5{FF}{03}{FF}5[[{FF}2]]{FF}-Mario!{FF}{0C}{1E}{FF}{00}{FF}
+   30   '0'        9          649     50.0%
+        #1582 Eng: Fever!{FF}{00}{FF}5[[{FF}0]]No mistaking i
+        #1582 Fre: ite...{FF}{00}{FF}5[[{FF}0]]... un virus r
+        #1582 Ger: ieber!{FF}{00}{FF}5[[{FF}0]]Ganz sicher, s
+   24   '$'        2            0      0.0%
+        #507 Eng: {0B}{05}{FF}{0B}{01}[[{FF}$]]Ahhh...{FF}{00}It is
+        #508 Eng: {11}{02}{FF}{0B}{01}[[{FF}$]]The great soda
+
+====================================================================================================
+7. SIMULAÇÃO DA REGRA "FF + PRÓXIMO BYTE SEMPRE OPACO" (nada é alterado no projeto)
+====================================================================================================
+  mensagens cujo particionamento texto/raw mudaria: 10,569 de 11,935 (88.6%)
+  caracteres de texto que passariam a raw (absorvidos como parte de FF X): 28,534
+     35='5':16562, 20=' ':3714, 2B='+':3002, 6E='n':1412, 41='A':904, 25='%':904, 34='4':523, 31='1':447, 33='3':440, 2D='-':346, 29=')':249, 32='2':20, 30='0':9, 24='$':2
+  Interpretação possível (a decidir por você): se esses caracteres são sempre opcode de comando,
+  a regra os protege; se alguma parte for texto legítimo (ex.: letra que começa uma palavra), a
+  regra a esconderia do tradutor. Use a paridade (seção 4/6) e os exemplos como evidência.
+
+====================================================================================================
+8. COBERTURA DO PORTUGUÊS
+====================================================================================================
+  codec de referência: com .tbl (minha.tbl)
+  Para cada caractere: byte na .tbl (se houver) e quantas vezes esse byte é usado nas mensagens;
+  Latin-1 = byte de REFERÊNCIA (ord do caractere), útil para ver se o jogo usa o glifo.
+   car  Lat1  .tbl  usos(.tbl)  usos(Lat1)   situação
+  -- minúsculas acentuadas
+     á    E1    E1         785         785   NA .tbl; usado no jogo (785x)
+     à    E0    E0         781         781   NA .tbl; usado no jogo (781x)
+     â    E2    E2         106         106   NA .tbl; usado no jogo (106x)
+     ã    E3     -           0           0   FORA da .tbl; byte Latin-1 também não usado
+     é    E9    E9        3334        3334   NA .tbl; usado no jogo (3334x)
+     ê    EA    EA         338         338   NA .tbl; usado no jogo (338x)
+     í    ED    ED        1240        1240   NA .tbl; usado no jogo (1240x)
+     ó    F3    F3         616         616   NA .tbl; usado no jogo (616x)
+     ô    F4    F4          89          89   NA .tbl; usado no jogo (89x)
+     õ    F5     -           0           0   FORA da .tbl; byte Latin-1 também não usado
+     ú    FA    FA         132         132   NA .tbl; usado no jogo (132x)
+     ç    E7    E7          99          99   NA .tbl; usado no jogo (99x)
+     ü    FC    FC         887         887   NA .tbl; usado no jogo (887x)
+  -- MAIÚSCULAS acentuadas
+     Á    C1    C1           6           6   NA .tbl; usado no jogo (6x)
+     À    C0     -           0           0   FORA da .tbl; byte Latin-1 também não usado
+     Â    C2     -           0           0   FORA da .tbl; byte Latin-1 também não usado
+     Ã    C3     -           0           0   FORA da .tbl; byte Latin-1 também não usado
+     É    C9    C9          55          55   NA .tbl; usado no jogo (55x)
+     Ê    CA     -           0           0   FORA da .tbl; byte Latin-1 também não usado
+     Í    CD    CD           5           5   NA .tbl; usado no jogo (5x)
+     Ó    D3    D3           3           3   NA .tbl; usado no jogo (3x)
+     Ô    D4    D4           1           1   NA .tbl; usado no jogo (1x)
+     Õ    D5     -           0           0   FORA da .tbl; byte Latin-1 também não usado
+     Ú    DA    DA           3           3   NA .tbl; usado no jogo (3x)
+     Ç    C7    C7          25          25   NA .tbl; usado no jogo (25x)
+     Ü    DC    DC          31          31   NA .tbl; usado no jogo (31x)
+  -- ASCII necessário (letras, dígitos, espaço, pontuação comum) AUSENTE do codec: nenhum
+  -- tipografia opcional: «:fora, »:fora, …:fora, –:fora, —:fora, º:NA .tbl BA, °:fora
+  -- caracteres >= 0x80 da .tbl que o português NÃO usa: 9C=œ A1=¡ AA=ª BF=¿ C4=Ä C8=È D1=Ñ D6=Ö DF=ß E4=ä E8=è EB=ë EC=ì EE=î EF=ï F1=ñ F2=ò F6=ö F9=ù FB=û
+
+====================================================================================================
+9. RESUMO (somente fatos medidos)
+====================================================================================================
+  mensagens: 11935   bytes FF: 94,187   FF finais: 25   X distintos: 26
+  FF seguidos de texto (com .tbl (minha.tbl)): 28,534 (30.3%) em 14 valores distintos de X
+  paridade ordenada de X entre os 5 idiomas: 0.0% dos registros
+  bytes >= 0x80 usados: 43 distintos
+  português — OK (na .tbl e usados): áàâéêíóôúçüÁÉÍÓÔÚÇÜ
+  português — na .tbl, nunca usados: -
+  português — FORA da .tbl, byte Latin-1 usado: -
+  português — FORA da .tbl, byte Latin-1 não usado: ãõÀÂÃÊÕ

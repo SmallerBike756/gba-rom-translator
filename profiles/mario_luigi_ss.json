@@ -1,0 +1,382 @@
+{
+  "name": "mario_luigi_ss_europe",
+  "description": "Mario & Luigi: Superstar Saga (Europe) (En,Fr,De,Es,It). Tabela de mensagens com 5 ponteiros por registro (um por idioma). Dados do caso de estudo: base/stride/slots observados na ROM; terminador FF 0A 00 validado em C1/C2 20/20 nos registros 148, 1346, 2208 e 2242. Nao ha logica especifica do jogo no codigo: tudo que e do jogo esta neste arquivo.",
+  "table": {
+    "base": "0x4EA614",
+    "stride": "0x14",
+    "count": null,
+    "expected_records": 2387,
+    "slots": [
+      {"name": "English", "offset": 0},
+      {"name": "French",  "offset": 4},
+      {"name": "German",  "offset": 8},
+      {"name": "Italian", "offset": 12},
+      {"name": "Spanish", "offset": 16}
+    ]
+  },
+  "terminator": "FF0A00",
+  "target_slot": "English",
+  "encoding": {
+    "tbl": null
+  },
+  "text_format": {
+    "version": 1,
+    "message_header": {
+      "enabled": true,
+      "length": 2,
+      "evidence_level": "observed",
+      "hypothesis": {
+        "summary": "geometria da caixa",
+        "level": "hypothesis"
+      },
+      "role": "layout",
+      "preservation": "layout"
+    },
+    "glyph_bytes": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "1A",
+      "1B",
+      "1C",
+      "1D",
+      "1E",
+      "1F"
+    ],
+    "commands": [
+      {
+        "op": "00",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 17220,
+        "hypothesis": {
+          "summary": "quebra de linha",
+          "level": "hypothesis"
+        },
+        "role": "layout",
+        "preservation": "layout"
+      },
+      {
+        "op": "01",
+        "length": 3,
+        "param_values": [
+          "00"
+        ],
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 5388,
+        "hypothesis": {
+          "summary": "prefixo de nova página/fala",
+          "level": "hypothesis"
+        },
+        "preservation": "exact"
+      },
+      {
+        "op": "03",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 2821,
+        "preservation": "exact"
+      },
+      {
+        "op": "04",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 1412,
+        "preservation": "exact"
+      },
+      {
+        "op": "05",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 119,
+        "preservation": "exact"
+      },
+      {
+        "op": "0B",
+        "length": 3,
+        "param_values": [
+          "01"
+        ],
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 20396,
+        "preservation": "exact"
+      },
+      {
+        "op": "0C",
+        "length": 3,
+        "param_values": [
+          "05",
+          "0A",
+          "0F",
+          "14",
+          "19",
+          "1E",
+          "23",
+          "28",
+          "2D",
+          "32",
+          "37",
+          "3C",
+          "41",
+          "46",
+          "4B",
+          "50",
+          "55",
+          "5A",
+          "64",
+          "6E",
+          "78",
+          "82",
+          "B4",
+          "FF"
+        ],
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 1556,
+        "hypothesis": {
+          "summary": "pausa com contador",
+          "level": "hypothesis"
+        },
+        "preservation": "exact"
+      },
+      {
+        "op": "0D",
+        "length": 3,
+        "param_values": [
+          "00",
+          "01"
+        ],
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 249,
+        "hypothesis": {
+          "summary": "seleção de cor/botão",
+          "level": "hypothesis"
+        },
+        "preservation": "exact"
+      },
+      {
+        "op": "0E",
+        "length": 3,
+        "param_values": [
+          "06"
+        ],
+        "structure": "P",
+        "evidence_level": "observed",
+        "n": 15,
+        "preservation": "exact"
+      },
+      {
+        "op": "0F",
+        "length": 3,
+        "param_values": [
+          "01",
+          "02",
+          "03",
+          "06"
+        ],
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 170,
+        "preservation": "exact"
+      },
+      {
+        "op": "10",
+        "length": 3,
+        "param_values": [
+          "05"
+        ],
+        "structure": "P",
+        "evidence_level": "observed",
+        "n": 5,
+        "preservation": "exact"
+      },
+      {
+        "op": "11",
+        "length": 3,
+        "param_values": [
+          "00",
+          "01"
+        ],
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 16277,
+        "hypothesis": {
+          "summary": "fim de página/espera; pp=01 antes do terminador",
+          "level": "hypothesis"
+        },
+        "role": "layout",
+        "preservation": "layout"
+      },
+      {
+        "op": "20",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 3714,
+        "hypothesis": {
+          "summary": "encerra destaque/formatação",
+          "level": "hypothesis"
+        },
+        "preservation": "exact"
+      },
+      {
+        "op": "24",
+        "length": 2,
+        "param_values": null,
+        "structure": "P",
+        "evidence_level": "observed",
+        "n": 2,
+        "preservation": "exact"
+      },
+      {
+        "op": "25",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 904,
+        "preservation": "exact"
+      },
+      {
+        "op": "29",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 249,
+        "hypothesis": {
+          "summary": "início de destaque",
+          "level": "hypothesis"
+        },
+        "preservation": "exact"
+      },
+      {
+        "op": "2B",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 3002,
+        "hypothesis": {
+          "summary": "início de destaque",
+          "level": "hypothesis"
+        },
+        "preservation": "exact"
+      },
+      {
+        "op": "2D",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 346,
+        "hypothesis": {
+          "summary": "início de destaque",
+          "level": "hypothesis"
+        },
+        "preservation": "exact"
+      },
+      {
+        "op": "30",
+        "length": 2,
+        "param_values": null,
+        "structure": "P",
+        "evidence_level": "observed",
+        "n": 9,
+        "preservation": "exact"
+      },
+      {
+        "op": "31",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 447,
+        "preservation": "exact"
+      },
+      {
+        "op": "32",
+        "length": 2,
+        "param_values": null,
+        "structure": "P",
+        "evidence_level": "observed",
+        "n": 20,
+        "preservation": "exact"
+      },
+      {
+        "op": "33",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 440,
+        "preservation": "exact"
+      },
+      {
+        "op": "34",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 523,
+        "preservation": "exact"
+      },
+      {
+        "op": "35",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 16562,
+        "hypothesis": {
+          "summary": "prefixo dependente de idioma",
+          "level": "hypothesis"
+        },
+        "preservation": "exact"
+      },
+      {
+        "op": "41",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 904,
+        "preservation": "exact"
+      },
+      {
+        "op": "6E",
+        "length": 2,
+        "param_values": null,
+        "structure": "C",
+        "evidence_level": "observed",
+        "n": 1412,
+        "hypothesis": {
+          "summary": "marcador de opção de menu",
+          "level": "hypothesis"
+        },
+        "preservation": "exact"
+      }
+    ]
+  }
+}

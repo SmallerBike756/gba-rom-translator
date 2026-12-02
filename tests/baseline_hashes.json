@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "note": "Baseline da etapa 0. Hash SHA-256 dos bytes de cada arquivo. Só regrave com --update-baseline de forma deliberada.",
+ "protected": {
+  "gba_block_repointer.py": {
+   "sha256": "03d9f45e57cee2c6a33454224c5bd4a33dcc4d7ac643705827c6353d2c46a45d",
+   "sha256_lf": "a513413843bc4d0b9cf3a1ce11df918c515b5988cc1913b830b37bed186abaa4",
+   "bytes": 18561,
+   "line_endings": "CRLF"
+  },
+  "gba_detector.py": {
+   "sha256": "b21e07674ce59cd40d88f735859fadc900ecd9f7f1c79a501a74d3bdff39e522",
+   "sha256_lf": "ab49eed6b9614414e1b2e99965c78f1753b5158335da75bc2c1b89d3ff065ac2",
+   "bytes": 22461,
+   "line_endings": "CRLF"
+  },
+  "gba_extractor.py": {
+   "sha256": "5bb48058b93a835214d525b2990652a82f2dc30ae839b07e8589ac5cd8ed21fc",
+   "sha256_lf": "352df5afd6bd63342dc5117123c8ea5a4ee15dc30818c3ebc4670925ca2c09b4",
+   "bytes": 22060,
+   "line_endings": "CRLF"
+  },
+  "gba_inserter.py": {
+   "sha256": "01083555e43c8b60eab1d22f136ad808352f759eb7e32d0bd199e2b73b679d86",
+   "sha256_lf": "b5ed46aad58f5b39fc90cdae086389d8dd5ddf204b8744bab433f3a063b5a75b",
+   "bytes": 12597,
+   "line_endings": "CRLF"
+  },
+  "gba_lang_filter.py": {
+   "sha256": "c6c5eb8c726bee14ee39da564f36079fcc0157990d2d9559f36ec54d1e8e3103",
+   "sha256_lf": "4d5812b1dc2d3882c044cd6faa666ef53ede9abdcc61b072db055fad9eda9c8f",
+   "bytes": 11162,
+   "line_endings": "CRLF"
+  },
+  "gba_relocator.py": {
+   "sha256": "9508aa91d8d6ea53a222daa3749932369bb77a52b1e6120baf53423aaa55a21a",
+   "sha256_lf": "9508aa91d8d6ea53a222daa3749932369bb77a52b1e6120baf53423aaa55a21a",
+   "bytes": 21512,
+   "line_endings": "LF"
+  },
+  "gba_rom.py": {
+   "sha256": "2c2b94e79a25c303dd1dc4f73fdabc160bbd07eda83e51697ec22a0ecdcdb9a3",
+   "sha256_lf": "2c9851458a11535340892befdf80f3dc67e97373c02df7ce41792a653fe6e603",
+   "bytes": 37319,
+   "line_endings": "CRLF"
+  },
+  "gba_table_text.py": {
+   "sha256": "584dad51df2fbc2404460076b7c3dbf5caa156ee325dec8bd880a918a5e214a3",
+   "sha256_lf": "584dad51df2fbc2404460076b7c3dbf5caa156ee325dec8bd880a918a5e214a3",
+   "bytes": 39427,
+   "line_endings": "LF"
+  },
+  "gba_translator.py": {
+   "sha256": "41079c68c62a6ab9035bf42a43529ba7aa833c623aca5669a6fa074474365245",
+   "sha256_lf": "37a4fff304baf6d110ef20f86606223d714e1f0a858e5dde625240a3952f2060",
+   "bytes": 18624,
+   "line_endings": "CRLF"
+  },
+  "gba_utils.py": {
+   "sha256": "be2615dd51e8ba5a4e867708c1654a19f45396c2e8c40a35887640dec439cbe0",
+   "sha256_lf": "43a85b53e202c99344f72f283265a17139f99ff14fabee6010da3a3ab421bc70",
+   "bytes": 9750,
+   "line_endings": "CRLF"
+  }
+ },
+ "data_files": {
+  "mario_luigi_ss.json": {
+   "sha256": "5ccdab7c9baf861c1524c2b7d787f70c20f9e38166f3290fabdd6e1e0753d1b1",
+   "sha256_lf": "5ccdab7c9baf861c1524c2b7d787f70c20f9e38166f3290fabdd6e1e0753d1b1",
+   "bytes": 8630,
+   "line_endings": "LF"
+  },
+  "minha.tbl": {
+   "sha256": "927a2ce3085fa2ab55f9bebbeebe046104365bda366c3b40833ed069ce8fa14c",
+   "sha256_lf": "927a2ce3085fa2ab55f9bebbeebe046104365bda366c3b40833ed069ce8fa14c",
+   "bytes": 5583,
+   "line_endings": "LF"
+  }
+ },
+ "rom": {
+  "size": 16777216,
+  "crc32": "170CC574"
+ },
+ "golden": {
+  "codec": "tbl",
+  "n_entries": 11935,
+  "entries_sha256": "838a6f5f0c96a13df0d6838ab985dae53ffd9e86ba49d5be9e1d293a98cd496e",
+  "n_problems": 0,
+  "problems_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "verify_ok": true,
+  "verify_stats_sha256": "d34b14de8a6b4fd23852fad24316af6eaa463826f1c0e502d8b95160d70f70d7"
+ }
+}

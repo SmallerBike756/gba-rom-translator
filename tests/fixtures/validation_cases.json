@@ -1,0 +1,428 @@
+{
+ "_meta": {
+  "errors_note": "V-E1/V-E2 (SPEC §11). `w2_cases`: V-W2 avaliado SOMENTE na tradução (decisão Q1).",
+  "check_tags_note": "`check_tags` = comportamento do check_tags ATUAL (código existente, caracterização do TD-03); null = não verificado."
+ },
+ "cases": [
+  {
+   "id": "v01-identico",
+   "original_dsl": "16 05 FF 0B 01 FF 35 'Hi' FF 00 'There' FF 0C 1E FF 11 01",
+   "translated_dsl": "16 05 FF 0B 01 FF 35 'Hi' FF 00 'There' FF 0C 1E FF 11 01",
+   "original_hex": "1605FF0B01FF354869FF005468657265FF0C1EFF1101",
+   "translated_hex": "1605FF0B01FF354869FF005468657265FF0C1EFF1101",
+   "errors": [],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": ""
+  },
+  {
+   "id": "v02-texto-diferente",
+   "original_dsl": "16 05 FF 0B 01 FF 35 'Hi' FF 00 'There' FF 0C 1E FF 11 01",
+   "translated_dsl": "16 05 FF 0B 01 FF 35 'Oi' FF 00 'La' FF 0C 1E FF 11 01",
+   "original_hex": "1605FF0B01FF354869FF005468657265FF0C1EFF1101",
+   "translated_hex": "1605FF0B01FF354F69FF004C61FF0C1EFF1101",
+   "errors": [],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": "só o texto muda"
+  },
+  {
+   "id": "v03-comando-removido",
+   "original_dsl": "16 05 FF 0B 01 FF 35 'Hi' FF 00 'There' FF 0C 1E FF 11 01",
+   "translated_dsl": "16 05 FF 0B 01 FF 35 'Hi There' FF 0C 1E FF 11 01",
+   "original_hex": "1605FF0B01FF354869FF005468657265FF0C1EFF1101",
+   "translated_hex": "1605FF0B01FF354869205468657265FF0C1EFF1101",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": "detects",
+   "notes": ""
+  },
+  {
+   "id": "v04-comando-adicionado",
+   "original_dsl": "16 05 FF 0B 01 FF 35 'Hi' FF 00 'There' FF 0C 1E FF 11 01",
+   "translated_dsl": "16 05 FF 0B 01 FF 35 'Hi' FF 00 'Th' FF 00 'ere' FF 0C 1E FF 11 01",
+   "original_hex": "1605FF0B01FF354869FF005468657265FF0C1EFF1101",
+   "translated_hex": "1605FF0B01FF354869FF005468FF00657265FF0C1EFF1101",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": "detects",
+   "notes": ""
+  },
+  {
+   "id": "v05-argumento-alterado",
+   "original_dsl": "16 05 FF 0B 01 FF 35 'Hi' FF 00 'There' FF 0C 1E FF 11 01",
+   "translated_dsl": "16 05 FF 0B 01 FF 35 'Hi' FF 00 'There' FF 0C 28 FF 11 01",
+   "original_hex": "1605FF0B01FF354869FF005468657265FF0C1EFF1101",
+   "translated_hex": "1605FF0B01FF354869FF005468657265FF0C28FF1101",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": "FF 0C 1E -> FF 0C 28"
+  },
+  {
+   "id": "v06-ordem-trocada",
+   "original_dsl": "16 05 FF 0B 01 FF 35 'Hi' FF 00 'There' FF 0C 1E FF 11 01",
+   "translated_dsl": "16 05 FF 0B 01 FF 35 'Hi' FF 0C 1E 'There' FF 00 FF 11 01",
+   "original_hex": "1605FF0B01FF354869FF005468657265FF0C1EFF1101",
+   "translated_hex": "1605FF0B01FF354869FF0C1E5468657265FF00FF1101",
+   "errors": [],
+   "order_warning": true,
+   "check_tags": null,
+   "notes": "V-W1"
+  },
+  {
+   "id": "v07-desconhecido-preservado",
+   "original_dsl": "16 05 FF 0B 01 'Hi' FF 9A 'x' FF 11 01",
+   "translated_dsl": "16 05 FF 0B 01 'Oi' FF 9A 'y' FF 11 01",
+   "original_hex": "1605FF0B014869FF9A78FF1101",
+   "translated_hex": "1605FF0B014F69FF9A79FF1101",
+   "errors": [],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": "D7"
+  },
+  {
+   "id": "v08-desconhecido-perdido",
+   "original_dsl": "16 05 FF 0B 01 'Hi' FF 9A 'x' FF 11 01",
+   "translated_dsl": "16 05 FF 0B 01 'Oi' 'y' FF 11 01",
+   "original_hex": "1605FF0B014869FF9A78FF1101",
+   "translated_hex": "1605FF0B014F6979FF1101",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": "D7"
+  },
+  {
+   "id": "v09-raw-97-perdido",
+   "original_dsl": "16 05 FF 0B 01 'a' 97 'b' FF 11 01",
+   "translated_dsl": "16 05 FF 0B 01 'a' 'b' FF 11 01",
+   "original_hex": "1605FF0B01619762FF1101",
+   "translated_hex": "1605FF0B016162FF1101",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": "D7"
+  },
+  {
+   "id": "v10-glifo-perdido",
+   "original_dsl": "16 05 FF 2B 1C 1D FF 20 'x'",
+   "translated_dsl": "16 05 FF 2B FF 20 'x'",
+   "original_hex": "1605FF2B1C1DFF2078",
+   "translated_hex": "1605FF2BFF2078",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": ""
+  },
+  {
+   "id": "v11-glifo-dividido-por-texto",
+   "original_dsl": "16 05 FF 2B 1C 1D FF 20 'x'",
+   "translated_dsl": "16 05 FF 2B 1C 'x' 1D FF 20 'x'",
+   "original_hex": "1605FF2B1C1DFF2078",
+   "translated_hex": "1605FF2B1C781DFF2078",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": "raw 1C1D vira raw 1C + raw 1D: consequência de V-E1 (multiconjunto de tokens)"
+  },
+  {
+   "id": "v12-cabecalho-alterado",
+   "original_dsl": "16 05 FF 0B 01 'Hi' FF 11 01",
+   "translated_dsl": "18 05 FF 0B 01 'Hi' FF 11 01",
+   "original_hex": "1605FF0B014869FF1101",
+   "translated_hex": "1805FF0B014869FF1101",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": "V-E1 aprovado: cabeçalho preservado"
+  },
+  {
+   "id": "v13-cabecalho-removido",
+   "original_dsl": "16 05 FF 0B 01 'Hi' FF 11 01",
+   "translated_dsl": "FF 0B 01 'Hi' FF 11 01",
+   "original_hex": "1605FF0B014869FF1101",
+   "translated_hex": "FF0B014869FF1101",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": ""
+  },
+  {
+   "id": "v14-terminador-no-corpo",
+   "original_dsl": "16 05 FF 0B 01 'Hi' FF 11 01",
+   "translated_dsl": "16 05 FF 0B 01 'Hi' FF 0A 00 FF 11 01",
+   "original_hex": "1605FF0B014869FF1101",
+   "translated_hex": "1605FF0B014869FF0A00FF1101",
+   "errors": [
+    "V-E1",
+    "V-E2"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": "V-E2"
+  },
+  {
+   "id": "v15-opcode-corrompido",
+   "original_dsl": "16 05 FF 6E 'Please do'",
+   "translated_dsl": "16 05 FF 6D 'Please do'",
+   "original_hex": "1605FF6E506C6561736520646F",
+   "translated_hex": "1605FF6D506C6561736520646F",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": "blind",
+   "notes": "TD-03: o check_tags atual NÃO percebe (FF raw igual; o opcode virou texto)"
+  },
+  {
+   "id": "v16-opcode-fundido-no-texto",
+   "original_dsl": "16 05 FF 6E 'Please do'",
+   "translated_dsl": "16 05 'nPlease do'",
+   "original_hex": "1605FF6E506C6561736520646F",
+   "translated_hex": "16056E506C6561736520646F",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": "detects",
+   "notes": "o FF sumiu: o check_tags atual percebe"
+  },
+  {
+   "id": "v17-FF0CFF-preservado",
+   "original_dsl": "16 05 'Hi' FF 0C FF",
+   "translated_dsl": "16 05 'Oi' FF 0C FF",
+   "original_hex": "16054869FF0CFF",
+   "translated_hex": "16054F69FF0CFF",
+   "errors": [],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": ""
+  },
+  {
+   "id": "v18-FF0CFF-alterado",
+   "original_dsl": "16 05 'Hi' FF 0C FF",
+   "translated_dsl": "16 05 'Oi' FF 0C 1E",
+   "original_hex": "16054869FF0CFF",
+   "translated_hex": "16054F69FF0C1E",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": ""
+  },
+  {
+   "id": "v19-ff-solto-preservado",
+   "original_dsl": "16 05 'Hi' FF",
+   "translated_dsl": "16 05 'Oi' FF",
+   "original_hex": "16054869FF",
+   "translated_hex": "16054F69FF",
+   "errors": [],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": "D7"
+  },
+  {
+   "id": "v20-ff-solto-perdido",
+   "original_dsl": "16 05 'Hi' FF",
+   "translated_dsl": "16 05 'Oi'",
+   "original_hex": "16054869FF",
+   "translated_hex": "16054F69",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": "D7"
+  },
+  {
+   "id": "v21-duplicado-perdido",
+   "original_dsl": "16 05 FF 00 'a' FF 00 'b'",
+   "translated_dsl": "16 05 FF 00 'ab'",
+   "original_hex": "1605FF0061FF0062",
+   "translated_hex": "1605FF006162",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": "detects",
+   "notes": ""
+  },
+  {
+   "id": "v22-glifo-adicionado",
+   "original_dsl": "16 05 FF 2B FF 20 'x'",
+   "translated_dsl": "16 05 FF 2B 1C 1D FF 20 'x'",
+   "original_hex": "1605FF2BFF2078",
+   "translated_hex": "1605FF2B1C1DFF2078",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": ""
+  },
+  {
+   "id": "v23-corpo-vazio",
+   "original_dsl": "16 05 FF 0B 01 'Hi' FF 11 01",
+   "translated_dsl": "16 05",
+   "original_hex": "1605FF0B014869FF1101",
+   "translated_hex": "1605",
+   "errors": [
+    "V-E1"
+   ],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": ""
+  },
+  {
+   "id": "v24-ordem-com-texto-novo",
+   "original_dsl": "16 05 FF 0B 01 'Hi' FF 20 'x' FF 2B",
+   "translated_dsl": "16 05 FF 0B 01 'Hello' FF 2B 'x' FF 20",
+   "original_hex": "1605FF0B014869FF2078FF2B",
+   "translated_hex": "1605FF0B0148656C6C6FFF2B78FF20",
+   "errors": [],
+   "order_warning": true,
+   "check_tags": null,
+   "notes": "V-W1"
+  },
+  {
+   "id": "v25-posicao-livre",
+   "original_dsl": "16 05 'Hi' FF 00 'There'",
+   "translated_dsl": "16 05 'Hi There' FF 00",
+   "original_hex": "16054869FF005468657265",
+   "translated_hex": "16054869205468657265FF00",
+   "errors": [],
+   "order_warning": false,
+   "check_tags": null,
+   "notes": "mesma ordem de tokens não-texto: posição livre"
+  }
+ ],
+ "w2_cases": [
+  {
+   "id": "w01-tudo-limpo",
+   "original_dsl": "16 05 FF 0B 01 'Hi'",
+   "translated_dsl": "16 05 FF 0B 01 'Oi'",
+   "original_hex": "1605FF0B014869",
+   "translated_hex": "1605FF0B014F69",
+   "w2": false,
+   "notes": ""
+  },
+  {
+   "id": "w02-desconhecido-preservado",
+   "original_dsl": "16 05 FF 0B 01 'Hi' FF 9A",
+   "translated_dsl": "16 05 FF 0B 01 'Oi' FF 9A",
+   "original_hex": "1605FF0B014869FF9A",
+   "translated_hex": "1605FF0B014F69FF9A",
+   "w2": true,
+   "notes": "a tradução contém unknown"
+  },
+  {
+   "id": "w03-desconhecido-perdido",
+   "original_dsl": "16 05 FF 0B 01 'Hi' FF 9A",
+   "translated_dsl": "16 05 FF 0B 01 'Oi'",
+   "original_hex": "1605FF0B014869FF9A",
+   "translated_hex": "1605FF0B014F69",
+   "w2": false,
+   "notes": "só a tradução conta: o que se perde é V-E1, não V-W2"
+  },
+  {
+   "id": "w04-desconhecido-introduzido",
+   "original_dsl": "16 05 FF 0B 01 'Hi'",
+   "translated_dsl": "16 05 FF 0B 01 'Oi' FF 9A",
+   "original_hex": "1605FF0B014869",
+   "translated_hex": "1605FF0B014F69FF9A",
+   "w2": true,
+   "notes": ""
+  },
+  {
+   "id": "w05-ff-solto-preservado",
+   "original_dsl": "16 05 'Hi' FF",
+   "translated_dsl": "16 05 'Oi' FF",
+   "original_hex": "16054869FF",
+   "translated_hex": "16054F69FF",
+   "w2": true,
+   "notes": "lone_ff na tradução"
+  },
+  {
+   "id": "w06-ff-solto-perdido",
+   "original_dsl": "16 05 'Hi' FF",
+   "translated_dsl": "16 05 'Oi'",
+   "original_hex": "16054869FF",
+   "translated_hex": "16054F69",
+   "w2": false,
+   "notes": ""
+  },
+  {
+   "id": "w07-cabecalho-perdido",
+   "original_dsl": "16 05 FF 0B 01 'Hi'",
+   "translated_dsl": "FF 0B 01 'Hi'",
+   "original_hex": "1605FF0B014869",
+   "translated_hex": "FF0B014869",
+   "w2": true,
+   "notes": "cabecalho_ausente na tradução"
+  },
+  {
+   "id": "w08-cabecalho-so-no-original",
+   "original_dsl": "FF 0B 01 'Hi'",
+   "translated_dsl": "16 05 FF 0B 01 'Hi'",
+   "original_hex": "FF0B014869",
+   "translated_hex": "1605FF0B014869",
+   "w2": false,
+   "notes": "o original sem cabeçalho não gera V-W2"
+  },
+  {
+   "id": "w09-arg-nao-observado-na-traducao",
+   "original_dsl": "16 05 FF 0E 06 'x'",
+   "translated_dsl": "16 05 FF 0E 07 'x'",
+   "original_hex": "1605FF0E0678",
+   "translated_hex": "1605FF0E0778",
+   "w2": true,
+   "notes": ""
+  },
+  {
+   "id": "w10-arg-nao-observado-so-no-original",
+   "original_dsl": "16 05 FF 0E 07 'x'",
+   "translated_dsl": "16 05 FF 0E 06 'x'",
+   "original_hex": "1605FF0E0778",
+   "translated_hex": "1605FF0E0678",
+   "w2": false,
+   "notes": ""
+  },
+  {
+   "id": "w11-truncado-na-traducao",
+   "original_dsl": "16 05 'Hi' FF 0C 1E",
+   "translated_dsl": "16 05 'Hi' FF 0C",
+   "original_hex": "16054869FF0C1E",
+   "translated_hex": "16054869FF0C",
+   "w2": true,
+   "notes": ""
+  },
+  {
+   "id": "w12-corpo-vazio-na-traducao",
+   "original_dsl": "16 05 FF 0B 01 'Hi'",
+   "translated_dsl": "",
+   "original_hex": "1605FF0B014869",
+   "translated_hex": "",
+   "w2": true,
+   "notes": "Q3: vazio gera cabecalho_ausente"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+*.gba
+*.gbc
+*.gb
+*.sav
+__pycache__/
+*.pyc

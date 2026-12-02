@@ -1,0 +1,496 @@
+{
+ "_meta": {
+  "warnings_note": "`warnings` lista os avisos de tokenização definidos pela especificação: arg_nao_observado (T7, Q2/Q4), truncated (T9), cabecalho_ausente (T10, Q3). Nenhum caso deixa avisos em aberto.",
+  "kinds": "H=header C=command U=unknown L=lone_ff X=truncated T=text R=raw"
+ },
+ "cases": [
+  {
+   "id": "s01-basico",
+   "dsl": "16 05 FF 0B 01 'Hi' FF 11 01",
+   "hex": "1605FF0B014869FF1101",
+   "tokens": "H:1605 C:FF0B01 T:4869 C:FF1101",
+   "warnings": [],
+   "view": "{16}{05}{FF_0B_01}Hi{FF_11_01}",
+   "canonical": "{16}{05}{FF}{0B}{01}Hi{FF}{11}{01}",
+   "notes": "estrutura típica"
+  },
+  {
+   "id": "s02-quebra-e-pausa",
+   "dsl": "16 05 FF 0B 01 'A' FF 00 'B' FF 0C 1E 'C'",
+   "hex": "1605FF0B0141FF0042FF0C1E43",
+   "tokens": "H:1605 C:FF0B01 T:41 C:FF00 T:42 C:FF0C1E T:43",
+   "warnings": [],
+   "view": "{16}{05}{FF_0B_01}A{FF_00}B{FF_0C_1E}C",
+   "canonical": "{16}{05}{FF}{0B}{01}A{FF}{00}B{FF}{0C}{1E}C",
+   "notes": "FF 00 sem arg; FF 0C com arg"
+  },
+  {
+   "id": "s03-arg-FF-no-fim",
+   "dsl": "16 05 FF 0B 01 'Hi' FF 0C FF",
+   "hex": "1605FF0B014869FF0CFF",
+   "tokens": "H:1605 C:FF0B01 T:4869 C:FF0CFF",
+   "warnings": [],
+   "view": "{16}{05}{FF_0B_01}Hi{FF_0C_FF}",
+   "canonical": "{16}{05}{FF}{0B}{01}Hi{FF}{0C}{FF}",
+   "notes": "T7/T8: argumento FF consumido (25 casos reais)"
+  },
+  {
+   "id": "s04-arg-FF-antes-de-comando",
+   "dsl": "16 05 FF 0C FF FF 0B 01",
+   "hex": "1605FF0CFFFF0B01",
+   "tokens": "H:1605 C:FF0CFF C:FF0B01",
+   "warnings": [],
+   "view": "{16}{05}{FF_0C_FF}{FF_0B_01}",
+   "canonical": "{16}{05}{FF}{0C}{FF}{FF}{0B}{01}",
+   "notes": "T8: argumento consumido antes de reavaliar FF"
+  },
+  {
+   "id": "s05-ff-solto-final",
+   "dsl": "16 05 'Hi' FF",
+   "hex": "16054869FF",
+   "tokens": "H:1605 T:4869 L:FF",
+   "warnings": [],
+   "view": "{16}{05}Hi{FF}",
+   "canonical": "{16}{05}Hi{FF}",
+   "notes": "T4"
+  },
+  {
+   "id": "s06-ff-ff-final",
+   "dsl": "16 05 'Hi' FF FF",
+   "hex": "16054869FFFF",
+   "tokens": "H:1605 T:4869 L:FF L:FF",
+   "warnings": [],
+   "view": "{16}{05}Hi{FF}{FF}",
+   "canonical": "{16}{05}Hi{FF}{FF}",
+   "notes": "T5 (+T4 no segundo)"
+  },
+  {
+   "id": "s07-ff-ff-comando",
+   "dsl": "16 05 FF FF 0C 05",
+   "hex": "1605FFFF0C05",
+   "tokens": "H:1605 L:FF C:FF0C05",
+   "warnings": [],
+   "view": "{16}{05}{FF}{FF_0C_05}",
+   "canonical": "{16}{05}{FF}{FF}{0C}{05}",
+   "notes": "T5: o segundo FF é reavaliado e vira comando"
+  },
+  {
+   "id": "s08-ff-ff-35",
+   "dsl": "16 05 FF FF 35",
+   "hex": "1605FFFF35",
+   "tokens": "H:1605 L:FF C:FF35",
+   "warnings": [],
+   "view": "{16}{05}{FF}{FF_35}",
+   "canonical": "{16}{05}{FF}{FF}{35}",
+   "notes": "T5"
+  },
+  {
+   "id": "s09-opcode-desconhecido",
+   "dsl": "16 05 'A' FF 9A 'B'",
+   "hex": "160541FF9A42",
+   "tokens": "H:1605 T:41 U:FF9A T:42",
+   "warnings": [],
+   "view": "{16}{05}A{FF_9A}B",
+   "canonical": "{16}{05}A{FF}{9A}B",
+   "notes": "T6; D7"
+  },
+  {
+   "id": "s10-desconhecido-sem-arg",
+   "dsl": "16 05 FF 9A 01 02",
+   "hex": "1605FF9A0102",
+   "tokens": "H:1605 U:FF9A R:0102",
+   "warnings": [],
+   "view": "{16}{05}{FF_9A}{01}{02}",
+   "canonical": "{16}{05}{FF}{9A}{01}{02}",
+   "notes": "T6: nenhum argumento é consumido"
+  },
+  {
+   "id": "s11-terminador-no-corpo",
+   "dsl": "16 05 'A' FF 0A 00 'B'",
+   "hex": "160541FF0A0042",
+   "tokens": "H:1605 T:41 U:FF0A R:00 T:42",
+   "warnings": [],
+   "view": "{16}{05}A{FF_0A}{00}B",
+   "canonical": "{16}{05}A{FF}{0A}{00}B",
+   "notes": "T13: não é especial na tokenização (erro só na validação)"
+  },
+  {
+   "id": "s12-P-arg-nao-observado",
+   "dsl": "16 05 FF 0E 07 'x'",
+   "hex": "1605FF0E0778",
+   "tokens": "H:1605 C:FF0E R:07 T:78",
+   "warnings": [
+    "arg_nao_observado"
+   ],
+   "view": "{16}{05}{FF_0E}{07}x",
+   "canonical": "{16}{05}{FF}{0E}{07}x",
+   "notes": "T7/Q4 estrutura P: consome só FF X; o 07 volta ao fluxo normal (raw)"
+  },
+  {
+   "id": "s13-P-arg-observado",
+   "dsl": "16 05 FF 0E 06 'x'",
+   "hex": "1605FF0E0678",
+   "tokens": "H:1605 C:FF0E06 T:78",
+   "warnings": [],
+   "view": "{16}{05}{FF_0E_06}x",
+   "canonical": "{16}{05}{FF}{0E}{06}x",
+   "notes": "T7 estrutura P com valor observado"
+  },
+  {
+   "id": "s14-P-arg-nao-observado-texto",
+   "dsl": "16 05 FF 10 41 'x'",
+   "hex": "1605FF104178",
+   "tokens": "H:1605 C:FF10 T:4178",
+   "warnings": [
+    "arg_nao_observado"
+   ],
+   "view": "{16}{05}{FF_10}Ax",
+   "canonical": "{16}{05}{FF}{10}Ax",
+   "notes": "Q4: FF 10 41 78 -> C:FF10 + T:\"Ax\" (o 41 NÃO vira command)"
+  },
+  {
+   "id": "s15-P-comprimento-2",
+   "dsl": "16 05 FF 24 'x'",
+   "hex": "1605FF2478",
+   "tokens": "H:1605 C:FF24 T:78",
+   "warnings": [],
+   "view": "{16}{05}{FF_24}x",
+   "canonical": "{16}{05}{FF}{24}x",
+   "notes": "FF 24 tem comprimento 2"
+  },
+  {
+   "id": "s16-truncado-0C",
+   "dsl": "16 05 'Hi' FF 0C",
+   "hex": "16054869FF0C",
+   "tokens": "H:1605 T:4869 X:FF0C",
+   "warnings": [
+    "truncated"
+   ],
+   "view": "{16}{05}Hi{FF_0C}",
+   "canonical": "{16}{05}Hi{FF}{0C}",
+   "notes": "T9"
+  },
+  {
+   "id": "s17-truncado-01",
+   "dsl": "16 05 FF 01",
+   "hex": "1605FF01",
+   "tokens": "H:1605 X:FF01",
+   "warnings": [
+    "truncated"
+   ],
+   "view": "{16}{05}{FF_01}",
+   "canonical": "{16}{05}{FF}{01}",
+   "notes": "T9"
+  },
+  {
+   "id": "s18-truncado-11",
+   "dsl": "16 05 FF 11",
+   "hex": "1605FF11",
+   "tokens": "H:1605 X:FF11",
+   "warnings": [
+    "truncated"
+   ],
+   "view": "{16}{05}{FF_11}",
+   "canonical": "{16}{05}{FF}{11}",
+   "notes": "T9"
+  },
+  {
+   "id": "s19-sem-cabecalho",
+   "dsl": "FF 0B 01 'Hi'",
+   "hex": "FF0B014869",
+   "tokens": "C:FF0B01 T:4869",
+   "warnings": [
+    "cabecalho_ausente"
+   ],
+   "view": "{FF_0B_01}Hi",
+   "canonical": "{FF}{0B}{01}Hi",
+   "notes": "T10"
+  },
+  {
+   "id": "s20-cabecalho-1-byte",
+   "dsl": "16 'H'",
+   "hex": "1648",
+   "tokens": "R:16 T:48",
+   "warnings": [
+    "cabecalho_ausente"
+   ],
+   "view": "{16}H",
+   "canonical": "{16}H",
+   "notes": "T10: exige 2 bytes <0x20"
+  },
+  {
+   "id": "s21-so-texto",
+   "dsl": "'Hi'",
+   "hex": "4869",
+   "tokens": "T:4869",
+   "warnings": [
+    "cabecalho_ausente"
+   ],
+   "view": "Hi",
+   "canonical": "Hi",
+   "notes": "T10"
+  },
+  {
+   "id": "s22-cabecalho-sem-FF0B01",
+   "dsl": "16 05 'A'",
+   "hex": "160541",
+   "tokens": "H:1605 T:41",
+   "warnings": [],
+   "view": "{16}{05}A",
+   "canonical": "{16}{05}A",
+   "notes": "T10 é posicional: não exige FF 0B 01 depois"
+  },
+  {
+   "id": "s23-cabecalho-b0-zero",
+   "dsl": "00 02 FF 0B 01 FF 11 01",
+   "hex": "0002FF0B01FF1101",
+   "tokens": "H:0002 C:FF0B01 C:FF1101",
+   "warnings": [],
+   "view": "{00}{02}{FF_0B_01}{FF_11_01}",
+   "canonical": "{00}{02}{FF}{0B}{01}{FF}{11}{01}",
+   "notes": "mensagem sem texto (b0=00)"
+  },
+  {
+   "id": "s24-glifo-botao",
+   "dsl": "16 05 FF 0B 01 FF 2B 1C 1D FF 20",
+   "hex": "1605FF0B01FF2B1C1DFF20",
+   "tokens": "H:1605 C:FF0B01 C:FF2B R:1C1D C:FF20",
+   "warnings": [],
+   "view": "{16}{05}{FF_0B_01}{FF_2B}{1C}{1D}{FF_20}",
+   "canonical": "{16}{05}{FF}{0B}{01}{FF}{2B}{1C}{1D}{FF}{20}",
+   "notes": "glifo é raw; FF 2B/20 sem arg"
+  },
+  {
+   "id": "s25-glifos-simples",
+   "dsl": "16 05 FF 2B 01 03 04 02 FF 20",
+   "hex": "1605FF2B01030402FF20",
+   "tokens": "H:1605 C:FF2B R:01030402 C:FF20",
+   "warnings": [],
+   "view": "{16}{05}{FF_2B}{01}{03}{04}{02}{FF_20}",
+   "canonical": "{16}{05}{FF}{2B}{01}{03}{04}{02}{FF}{20}",
+   "notes": "bytes 01..04 não são argumento de FF 2B"
+  },
+  {
+   "id": "s26-glifo-no-texto",
+   "dsl": "16 05 'A' 18 19 'B'",
+   "hex": "160541181942",
+   "tokens": "H:1605 T:41 R:1819 T:42",
+   "warnings": [],
+   "view": "{16}{05}A{18}{19}B",
+   "canonical": "{16}{05}A{18}{19}B",
+   "notes": "glifo entre textos"
+  },
+  {
+   "id": "s27-raw-97-e-0A",
+   "dsl": "16 05 'a' 97 'b' 0A FF 11 00",
+   "hex": "16056197620AFF1100",
+   "tokens": "H:1605 T:61 R:97 T:62 R:0A C:FF1100",
+   "warnings": [],
+   "view": "{16}{05}a{97}b{0A}{FF_11_00}",
+   "canonical": "{16}{05}a{97}b{0A}{FF}{11}{00}",
+   "notes": "bytes raw soltos"
+  },
+  {
+   "id": "s28-arg-82-B4",
+   "dsl": "16 05 'A' FF 0C 82 FF 0C B4",
+   "hex": "160541FF0C82FF0CB4",
+   "tokens": "H:1605 T:41 C:FF0C82 C:FF0CB4",
+   "warnings": [],
+   "view": "{16}{05}A{FF_0C_82}{FF_0C_B4}",
+   "canonical": "{16}{05}A{FF}{0C}{82}{FF}{0C}{B4}",
+   "notes": "82 e B4 como argumento de FF 0C"
+  },
+  {
+   "id": "s29-raw-B4-82-97",
+   "dsl": "16 05 B4 82 97",
+   "hex": "1605B48297",
+   "tokens": "H:1605 R:B48297",
+   "warnings": [],
+   "view": "{16}{05}{B4}{82}{97}",
+   "canonical": "{16}{05}{B4}{82}{97}",
+   "notes": "D7: bytes não mapeados preservados"
+  },
+  {
+   "id": "s30-D7-FF35-FF34-FF2B",
+   "dsl": "16 05 FF 35 FF 34 FF 2B 'x'",
+   "hex": "1605FF35FF34FF2B78",
+   "tokens": "H:1605 C:FF35 C:FF34 C:FF2B T:78",
+   "warnings": [],
+   "view": "{16}{05}{FF_35}{FF_34}{FF_2B}x",
+   "canonical": "{16}{05}{FF}{35}{FF}{34}{FF}{2B}x",
+   "notes": "D7: comandos de função desconhecida"
+  },
+  {
+   "id": "s31-C-arg-FF",
+   "dsl": "16 05 FF 0B FF",
+   "hex": "1605FF0BFF",
+   "tokens": "H:1605 C:FF0BFF",
+   "warnings": [
+    "arg_nao_observado"
+   ],
+   "view": "{16}{05}{FF_0B_FF}",
+   "canonical": "{16}{05}{FF}{0B}{FF}",
+   "notes": "Q2: estrutura C consome L bytes mesmo com arg FF não observado, e avisa"
+  },
+  {
+   "id": "s32-C-arg-nao-observado",
+   "dsl": "16 05 FF 0B 02 'x'",
+   "hex": "1605FF0B0278",
+   "tokens": "H:1605 C:FF0B02 T:78",
+   "warnings": [
+    "arg_nao_observado"
+   ],
+   "view": "{16}{05}{FF_0B_02}x",
+   "canonical": "{16}{05}{FF}{0B}{02}x",
+   "notes": "Q2: estrutura C consome L bytes e avisa"
+  },
+  {
+   "id": "s33-vazia",
+   "dsl": "",
+   "hex": "",
+   "tokens": "",
+   "warnings": [
+    "cabecalho_ausente"
+   ],
+   "view": "",
+   "canonical": "",
+   "notes": "Q3: mensagem vazia gera cabecalho_ausente"
+  },
+  {
+   "id": "s34-opcode-imprimivel",
+   "dsl": "16 05 FF 6E 'Please'",
+   "hex": "1605FF6E506C65617365",
+   "tokens": "H:1605 C:FF6E T:506C65617365",
+   "warnings": [],
+   "view": "{16}{05}{FF_6E}Please",
+   "canonical": "{16}{05}{FF}{6E}Please",
+   "notes": "TD-03: o opcode 6E é um byte imprimível (n) mas é comando"
+  },
+  {
+   "id": "s35-dois-FF0CFF",
+   "dsl": "16 05 FF 0C FF FF 0C FF",
+   "hex": "1605FF0CFFFF0CFF",
+   "tokens": "H:1605 C:FF0CFF C:FF0CFF",
+   "warnings": [],
+   "view": "{16}{05}{FF_0C_FF}{FF_0C_FF}",
+   "canonical": "{16}{05}{FF}{0C}{FF}{FF}{0C}{FF}",
+   "notes": "T8 repetido"
+  },
+  {
+   "id": "s36-ff-ff-0a-00",
+   "dsl": "16 05 FF FF 0A 00",
+   "hex": "1605FFFF0A00",
+   "tokens": "H:1605 L:FF U:FF0A R:00",
+   "warnings": [],
+   "view": "{16}{05}{FF}{FF_0A}{00}",
+   "canonical": "{16}{05}{FF}{FF}{0A}{00}",
+   "notes": "T5 + T13"
+  },
+  {
+   "id": "s37-quebras-seguidas",
+   "dsl": "16 05 FF 00 FF 00 'x'",
+   "hex": "1605FF00FF0078",
+   "tokens": "H:1605 C:FF00 C:FF00 T:78",
+   "warnings": [],
+   "view": "{16}{05}{FF_00}{FF_00}x",
+   "canonical": "{16}{05}{FF}{00}{FF}{00}x",
+   "notes": "comandos consecutivos"
+  },
+  {
+   "id": "s39-P-arg-nao-observado-seguido-de-comando",
+   "dsl": "16 05 FF 0E 07 FF 00",
+   "hex": "1605FF0E07FF00",
+   "tokens": "H:1605 C:FF0E R:07 C:FF00",
+   "warnings": [
+    "arg_nao_observado"
+   ],
+   "view": "{16}{05}{FF_0E}{07}{FF_00}",
+   "canonical": "{16}{05}{FF}{0E}{07}{FF}{00}",
+   "notes": "Q4: o byte seguinte volta ao fluxo normal e FF 00 segue sendo comando"
+  },
+  {
+   "id": "s40-P-arg-nao-observado-FF",
+   "dsl": "16 05 FF 10 FF 0B 01",
+   "hex": "1605FF10FF0B01",
+   "tokens": "H:1605 C:FF10 C:FF0B01",
+   "warnings": [
+    "arg_nao_observado"
+   ],
+   "view": "{16}{05}{FF_10}{FF_0B_01}",
+   "canonical": "{16}{05}{FF}{10}{FF}{0B}{01}",
+   "notes": "Q4: o FF seguinte NÃO é argumento; reinicia como comando"
+  },
+  {
+   "id": "s41-C-arg-nao-observado-nao-muda-comprimento",
+   "dsl": "16 05 FF 0C 07 'x'",
+   "hex": "1605FF0C0778",
+   "tokens": "H:1605 C:FF0C07 T:78",
+   "warnings": [
+    "arg_nao_observado"
+   ],
+   "view": "{16}{05}{FF_0C_07}x",
+   "canonical": "{16}{05}{FF}{0C}{07}x",
+   "notes": "Q2: FF 0C 07 continua com 3 bytes"
+  },
+  {
+   "id": "s42-chaves-7B-7D-no-texto",
+   "dsl": "16 05 'a' 7B 'b' 7D 'c'",
+   "hex": "1605617B627D63",
+   "tokens": "H:1605 T:61 R:7B T:62 R:7D T:63",
+   "warnings": [],
+   "view": "{16}{05}a{7B}b{7D}c",
+   "canonical": "{16}{05}a{7B}b{7D}c",
+   "notes": "bytes 7B/7D são raw (o Codec não os mapeia como texto): viram {7B}/{7D} na visão"
+  },
+  {
+   "id": "s43-chaves-seguidas",
+   "dsl": "16 05 7B 7D",
+   "hex": "16057B7D",
+   "tokens": "H:1605 R:7B7D",
+   "warnings": [],
+   "view": "{16}{05}{7B}{7D}",
+   "canonical": "{16}{05}{7B}{7D}",
+   "notes": "corrida raw 7B7D"
+  },
+  {
+   "id": "s44-FF-7B-7D",
+   "dsl": "16 05 FF 7B 7D",
+   "hex": "1605FF7B7D",
+   "tokens": "H:1605 U:FF7B R:7D",
+   "warnings": [],
+   "view": "{16}{05}{FF_7B}{7D}",
+   "canonical": "{16}{05}{FF}{7B}{7D}",
+   "notes": "FF 7B é opcode desconhecido ({FF_7B}); o 7D é raw"
+  },
+  {
+   "id": "s45-chaves-ao-redor-de-comando",
+   "dsl": "16 05 7B FF 00 7D",
+   "hex": "16057BFF007D",
+   "tokens": "H:1605 R:7B C:FF00 R:7D",
+   "warnings": [],
+   "view": "{16}{05}{7B}{FF_00}{7D}",
+   "canonical": "{16}{05}{7B}{FF}{00}{7D}",
+   "notes": "7B/7D coladas a um comando"
+  },
+  {
+   "id": "s46-ascii-normal",
+   "dsl": "16 05 'Hello, World! 0123 abc?'",
+   "hex": "160548656C6C6F2C20576F726C64212030313233206162633F",
+   "tokens": "H:1605 T:48656C6C6F2C20576F726C64212030313233206162633F",
+   "warnings": [],
+   "view": "{16}{05}Hello, World! 0123 abc?",
+   "canonical": "{16}{05}Hello, World! 0123 abc?",
+   "notes": "ASCII comum: texto puro, sem nenhuma tag"
+  },
+  {
+   "id": "s38-sequencia-pagina",
+   "dsl": "16 05 FF 11 00 FF 01 00 FF 0B 01 FF 35 'x'",
+   "hex": "1605FF1100FF0100FF0B01FF3578",
+   "tokens": "H:1605 C:FF1100 C:FF0100 C:FF0B01 C:FF35 T:78",
+   "warnings": [],
+   "view": "{16}{05}{FF_11_00}{FF_01_00}{FF_0B_01}{FF_35}x",
+   "canonical": "{16}{05}{FF}{11}{00}{FF}{01}{00}{FF}{0B}{01}{FF}{35}x",
+   "notes": "sequência real mais frequente"
+  }
+ ]
+}
