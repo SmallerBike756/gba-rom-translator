@@ -1,6 +1,6 @@
 # Continuidade do projeto — Tradutor automático de ROMs de GBA
 
-> Pacote gerado ao final da **Etapa 8** (CLI somente leitura). Leia este arquivo inteiro antes de qualquer ação.
+> Pacote gerado ao final da **Atualização 1** (consolidação do trabalho até a Etapa 10: documentação e testes; **nenhum código foi alterado**). Leia este arquivo inteiro antes de qualquer ação.
 > Idioma de trabalho: **português**. Tudo abaixo foi **executado e verificado** no chat anterior,
 > salvo onde estiver escrito "não verificado" ou "pendente".
 
@@ -9,11 +9,11 @@
 1. **Não modifique nada** na pasta descompactada. Trabalhe sempre numa **cópia temporária** (rodar testes cria `tests/__pycache__`).
 2. Verifique a integridade: dentro da pasta `gba_text_projeto/`, rode `sha256sum -c MANIFEST.sha256`. Deve dar tudo `OK`.
 3. Rode a suíte numa cópia: `cp -r gba_text_projeto /tmp/p && cd /tmp/p && python3 -m unittest discover -s tests`.
-   Esperado **sem ROM**: 253 testes, `OK (skipped=10 ou 11)` — ver §6. Com a ROM o esperado é `OK (skipped=0 ou 1)`.
-4. Leia, nesta ordem: este arquivo → `docs/TEXT_FORMAT_SPEC.md` (v1.4, a fonte normativa) → `docs/TECH_DEBT.md` → `tests/README.md`.
-5. **Apresente ao usuário** um resumo curto do que entendeu e **espere a aprovação** antes de iniciar a Etapa 9.
+   Esperado **sem ROM**: 352 testes, `OK (skipped=14)` — ver §6. Com a ROM o esperado é `OK (skipped=0 ou 1)`.
+4. Leia, nesta ordem: este arquivo → `docs/TEXT_FORMAT_SPEC.md` (v1.6, a fonte normativa) → `docs/SCHEMA_GBA_TABLE_TEXT.md` (schema das entradas, descritivo) → `docs/TECH_DEBT.md` → `tests/README.md`.
+5. **Apresente ao usuário** um resumo curto do que entendeu e **espere a aprovação** antes de iniciar qualquer tarefa de §9.
 6. **A ROM comercial NÃO está no pacote.** Peça ao usuário (jogo: Mario & Luigi: Superstar Saga, Europe, 16.777.216 bytes,
-   CRC32 `170CC574`) e aponte `GBA_TEST_ROM=/caminho/rom.gba` (ou coloque em `roms/` na raiz). Sem ela, 10 testes ficam "ignorados".
+   CRC32 `170CC574`) e aponte `GBA_TEST_ROM=/caminho/rom.gba` (ou coloque em `roms/` na raiz). Sem ela, 13 testes ficam "ignorados" (e 1 de permissões, se rodar como root).
 
 ## 2. Regras de colaboração do usuário (valem sempre)
 
@@ -21,7 +21,7 @@
 - **Ambiguidade ou conflito entre SPEC e fixtures → relatar ANTES de decidir.** Não inventar semântica para preencher lacunas.
 - **Hipótese nunca vira regra de parser.** Níveis de evidência: `observed` (medido na ROM) · `hypothesis` (inferência, sem teste no jogo) ·
   `emulator_confirmed` (testado rodando o jogo; **nenhum comando FF tem isso ainda**).
-- **Não alterar**: os 10 `.py` legados, `minha.tbl`, o perfil real `profiles/mario_luigi_ss.json` (só na Etapa 9, aprovada e com cópia `.before`),
+- **Não alterar**: os 10 `.py` legados, `minha.tbl`, o perfil real `profiles/mario_luigi_ss.json` (alterado **só** na Etapa 9, aprovada, com cópia `tests/fixtures/mario_luigi_ss.before.json`; hoje protegido de novo, com o baseline regravado),
   `gba_relocator.py` (funciona em ROM real), `gba_table_text.py` (codec). Não integrar `gba_text_format.py` ao tradutor, ao layout, ao relocator
   nem ao `gba_rom.py` sem aprovação. Não implementar o Layout Engine ainda.
 - Ao relatar testes: **separar o que rodou sem ROM do que depende da ROM**; nunca dizer que testou algo que só foi planejado;
@@ -50,18 +50,19 @@ ROM modificada
 | `gba_relocator.py` | relocação genérica (`Relocator`, `relocate_entries`) | protegido; **não conhece regras de jogo** |
 | `gba_rom.py`, `gba_translator.py`, `gba_extractor.py`, `gba_inserter.py`, `gba_detector.py`, `gba_lang_filter.py`, `gba_utils.py` | pipeline antigo / CLI central / tradução (Google, Claude) | protegidos |
 | `gba_block_repointer.py` | repointing **legado**; **não normativo** (TD-13): suas regras não podem ser reutilizadas | protegido |
-| `gba_text_format.py` (1.634 linhas) | API + CLI do formato de texto | **novo** (única fonte de código novo) |
-| `profiles/mario_luigi_ss.json` | perfil do jogo (tabela `0x4EA614`, stride `0x14`, 5 slots, terminador `FF0A00`, `target_slot` English) | protegido até a Etapa 9 |
+| `gba_text_format.py` (1.647 linhas) | API + CLI do formato de texto (inclui `roles_of`, etapa 10) | **novo** (única fonte de código novo) |
+| `profiles/mario_luigi_ss.json` | perfil do jogo (tabela `0x4EA614`, stride `0x14`, 5 slots, terminador `FF0A00`, `target_slot` English) + seção `text_format` (26 comandos) | protegido (`text_format` gravado na Etapa 9) |
 | `minha.tbl` | tabela de caracteres (comentários sobre `FF` são **hipóteses**, TD-07) | protegido |
-| `docs/TEXT_FORMAT_SPEC.md` | **especificação normativa v1.4** | novo |
-| `docs/TECH_DEBT.md` | dívidas TD-01 … TD-13 (só documentadas) | novo |
-| `tests/` | 7 arquivos de teste, baseline, fixtures, oráculo | novo |
+| `docs/TEXT_FORMAT_SPEC.md` | **especificação normativa v1.6** | novo |
+| `docs/SCHEMA_GBA_TABLE_TEXT.md` | schema `gba-table-text/1`, **descritivo** (contrato × comportamentos atuais) | novo (Atualização 1) |
+| `docs/TECH_DEBT.md` | dívidas TD-01 … TD-14 (só documentadas) | novo |
+| `tests/` | 10 arquivos de teste, baseline, fixtures (inclui `mario_luigi_ss.before.json`), oráculo | novo |
 | `evidencias/` | relatórios e scripts das investigações na ROM (`rel_comandos_ff.*` é o mais importante) | referência |
 
 **`gba_text_format.py` — API principal** (módulo só com biblioteca padrão; não importa o projeto):
 - Tipos: `EvidenceLevel`, `Structure`, `Preservation`, `TokenKind`, `Token`, `Issue`, `Report`, `CommandSpec`, `MessageHeaderSpec`, `FormatSpec`, `Codes`.
 - Perfil: `FormatSpec.from_profile(...)`, `from_profile_file(...)`, `validate_format_section(...)`.
-- Tokenizador: `tokenize(data, spec, dec)`, `tokenize_parts(parts, spec, codec)`.
+- Tokenizador: `tokenize(data, spec, dec)`, `tokenize_parts(parts, spec, codec)`; papéis: `roles_of(token) -> tuple[str, ...]` (consulta pura de metadado, SPEC §14.2).
 - Visão: `to_view`, `bytes_to_view`, `view_to_bytes`, `view_to_tokens`, `view_to_canonical`, `normalize_view`, `is_normalized_view`, `check_view_codec`.
 - Validador: `validate_report(...)` (estruturado) e `validate(...)` → `(errors, warnings)`; `ValidationIssue`, `ValidationError`.
 - CLI (seção final do módulo): `python gba_text_format.py {check-profile|inspect|validate|census} --profile P --tbl T ...` (SPEC §14.1).
@@ -82,8 +83,11 @@ ROM modificada
 | **6** | representação visual `{FF_xx}` ↔ bytes ↔ forma canônica `{XX}`; bijeção (B1–B8) | módulo, SPEC §6.1 |
 | **7** | validador original × tradução (V-E1, V-E2, V-W1, V-W2; A1–A5) | módulo, SPEC §11 |
 | **8** | CLI somente leitura + contrato corpo × terminador | módulo, SPEC §4.1 e §14.1 |
+| **9** | seção `text_format` gravada no perfil real (aditiva; cópia `.before`; baseline regravado só no hash do perfil) | `profiles/`, `tests/test_text_format_real_profile.py` |
+| **10** | `roles_of(token)`; títulos da SPEC corrigidos (v1.5); TD-10 e TD-11 atualizados | módulo, SPEC §14.2, `tests/test_text_format_roles.py` |
+| **Atualização 1** | consolidação: schema `gba-table-text/1` documentado; leitura de entradas da CLI esclarecida e **fixada por testes**; TD-06 ampliado e TD-14 novo; SPEC v1.6; documentos de continuidade atualizados. **Só documentação e testes; nenhum `.py` e nenhum arquivo protegido alterado; baseline não regravado** | `docs/`, `tests/test_text_format_entries_contract.py` |
 
-## 5. Decisões técnicas importantes (todas aprovadas pelo usuário, salvo §5.7)
+## 5. Decisões técnicas importantes (todas aprovadas pelo usuário)
 
 **5.1 Formato (fatos `observed`; 11.935 mensagens = 2.387 × 5 idiomas).** Toda mensagem = **2 bytes de cabeçalho (<0x20) + `FF 0B 01` + corpo**;
 terminador `FF 0A 00` **fora do corpo**. 26 opcodes `FF X`; comprimento total 2 ou 3 definido pelo **perfil**; comandos de 3 bytes têm argumento de 1 byte
@@ -109,39 +113,45 @@ aliases (`{FF}{35}`, minúsculas) são aceitos na leitura. **A visão não é pe
 inclusive corpo + terminador final entregue por engano. Equivale à checagem do `_plan_entry` existente para terminadores sem "borda" (como `FF 0A 00`).
 
 **5.6 Perfil estendido (SPEC §12).** Seção opcional `text_format` (versão 1): `commands[]` (`op`, `length`, `param_values`, `structure`, `evidence_level`, `n`, `hypothesis`, `role`, `preservation`),
-`message_header`, `glyph_bytes`. **Só `op/length/param_values/structure` e o comprimento do cabeçalho influenciam o parser** (`FormatSpec.parser_view()`).
+`message_header`, `glyph_bytes`. **Gravada no perfil real na etapa 9** (idêntica à da fixture). **Só `op/length/param_values/structure` e o comprimento do cabeçalho influenciam o parser** (`FormatSpec.parser_view()`).
 `evidence_level: hypothesis` na estrutura é **erro** na carga (R-EV1). O modelo de referência é `tests/fixtures/profile_textformat_test.json` (perfil real + `text_format`).
 
-**5.7 CLI (SPEC §14.1) — decisões AGUARDANDO confirmação do usuário.** (1) A leitura de entradas `--entries` espelha o `_plan_entry` existente: `translation_parts` tem precedência;
-`translation` é texto `{XX}`; divergência = erro da entrada; ambos vazios = "não traduzida"; `validate_entry` da API continua **adiado**. (2) Códigos de erro de entrada ficam em `EntryCodes`, fora de `Codes`.
-(3) `inspect`/`validate`/`census` exigem `text_format` no perfil (senão saída 2). (4) `census` conta entradas do JSON como mensagens.
-Códigos de saída: 0 sem achados · 1 achados (erros; avisos só com `--strict`) · 2 uso/entrada inválidos.
+**5.7 CLI (SPEC §14.1) — decisões CONFIRMADAS na Atualização 1** (o usuário aprovou o plano que as continha; a decisão (1) vale **com os esclarecimentos abaixo**).
+(1) A leitura de entradas `--entries` espelha o `_plan_entry` **apenas na leitura da tradução**: `translation_parts` tem precedência; `translation` é texto `{XX}`; divergência = erro da entrada; ambos vazios = "não traduzida".
+**Não** confere `slot`, `offset_hex`, `ptr_locations`, `parts` × `original_hex`, ROM nem `check_tags` ("OK" na CLI não significa "inserível"). `validate_entry` da API continua **adiado**.
+(2) Códigos de erro de entrada ficam em `EntryCodes`, fora de `Codes`. (3) `inspect`/`validate`/`census` exigem `text_format` no perfil (senão saída 2). (4) `census` conta entradas válidas do JSON como mensagens (inclui as não traduzidas) e **lê só os originais**.
+Códigos de saída **mantidos**: 0 sem achados · 1 achados (erros; avisos só com `--strict`; inclui erro de entrada) · 2 uso/entrada inválidos.
+**Comportamentos atuais registrados, NÃO endurecidos** (`docs/SCHEMA_GBA_TABLE_TEXT.md` §6; fixados em `tests/test_text_format_entries_contract.py`): `translation` que não é texto é ignorado em silêncio; `original_hex` vazio é aceito em `inspect`/`census`;
+`id` duplicado é processado sem aviso (com `--id`, a primeira vence). Endurecer qualquer um deles **muda o contrato** (saída 0 → 1) e fica para decisão própria.
+O schema `gba-table-text/1` está em `docs/SCHEMA_GBA_TABLE_TEXT.md` (descritivo; formato inalterado).
 
 ## 6. Testes (números reais da última execução)
 
-**253 testes** em 7 arquivos: integridade das fixtures 24 · trava dos protegidos 5 · CLI 67 · perfil 37 · tokenizador 26 · validador 68 · visão 26.
+**352 testes** em 10 arquivos: integridade das fixtures 24 · trava dos protegidos 5 · CLI 67 · perfil 37 · perfil real (etapa 9) 31 · roles (etapa 10) 23 · contrato das entradas (Atualização 1) 45 · tokenizador 26 · validador 68 · visão 26.
 
 | Cenário | Resultado |
 |---|---|
 | Com a ROM real | `OK`, 1 ignorado (`ReadOnlyTest.test_3_permissoes…`, porque o sandbox roda como **root**) |
-| Sem a ROM | `OK`, **11 ignorados** (1 de permissões + 10 que dependem da ROM) |
+| Sem a ROM | `OK`, **14 ignorados** (1 de permissões + 13 que dependem da ROM) |
 
-Os 10 que dependem da ROM: golden da extração (`GoldenTest.test_g4…`), censo e proveniência das fixtures (2), tokenizador/visão/validador sobre as 11.935 mensagens (3), e 4 da CLI (`RomCliTest`).
+Os 13 que dependem da ROM: golden da extração (`GoldenTest.test_g4…`), censo e proveniência das fixtures (2), tokenizador/visão/validador sobre as 11.935 mensagens (3), 4 da CLI (`RomCliTest`),
+e 1 por etapa recente: `census` com o perfil real (etapa 9), contagem de `layout` no corpus (etapa 10) e CLI × `_plan_entry` (Atualização 1).
 
-**Defeitos injetados** (mutação, em cópia): etapa 4: 21 · etapa 5: 18 · etapa 6: 21 · etapa 7: 34 · etapa 8: 34. Todos detectados, exceto 2 **mutantes equivalentes** (inobserváveis por construção)
+**Defeitos injetados** (mutação, em cópia): etapa 4: 21 · etapa 5: 18 · etapa 6: 21 · etapa 7: 34 · etapa 8: 34 · etapa 9: 13 · etapa 10: 7 · Atualização 1: 11. Todos detectados, exceto 2 **mutantes equivalentes** (inobserváveis por construção)
 e algumas **lacunas dos próprios testes** que a mutação revelou e foram fechadas (ex.: offset do V-W1 medido no original; `rfind` no `terminator_offset`; `dec=None` aceito).
 
 **Somente leitura da CLI** (provado de 4 formas): snapshots (hash/tamanho/mtime/listagem), bloqueio ativo de escrita durante a bateria (com teste de controle), subprocesso sem criar arquivos (nem `__pycache__`), análise estática (AST).
 
-**Não verificado neste pacote:** a suíte **não foi reexecutada sobre o conteúdo deste ZIP** (o ambiente foi reiniciado durante o empacotamento). O resultado acima é o da última execução, feita antes do reinício, sobre os mesmos arquivos.
-O ZIP foi verificado por integridade (`testzip`), hashes (`MANIFEST.sha256`) e igualdade dos 12 arquivos protegidos com o baseline da etapa 0.
+**Linha de base (`tests/baseline_hashes.json`):** regravada **uma vez** desde a etapa 0, na etapa 9 (só o hash do perfil mudou). Na etapa 10 e na Atualização 1 **não foi regravada**; G1–G4 passam sem alteração.
+
+**Verificado neste pacote:** a suíte foi reexecutada **sobre o conteúdo do ZIP já empacotado** (descompactado em pasta nova), com e sem ROM, e `sha256sum -c MANIFEST.sha256` deu tudo `OK`.
 
 ## 7. Dívidas técnicas (`docs/TECH_DEBT.md`; nenhuma corrigida de propósito)
 
 TD-01 duas rotas de relocação (`tt.insert_entries` × `Relocator`) · TD-02 defaults errados do M&L no `block-insert` (`0x4E8B44`) · TD-03 tradutor expõe o opcode de `FF X` como texto ·
-TD-04 `check_tags` depende da partição do Codec · TD-05 tradutor acoplado ao provedor de IA · TD-06 `translation_parts` × `translation` · TD-07 comentários da `.tbl` contradizem os dados ·
+TD-04 `check_tags` depende da partição do Codec · TD-05 tradutor acoplado ao provedor de IA · TD-06 `translation_parts` × `translation` (ninguém no projeto produz `translation_parts`; regra em 3 cópias) · TD-07 comentários da `.tbl` contradizem os dados ·
 TD-08 CRLF × LF misto (8 arquivos CRLF, 2 LF) · TD-09 perfil sem `.tbl` · TD-10 CLI fora do `gba_rom.py` (a CLI existe no módulo; integração central pendente) · TD-11 poucos testes unitários do código legado ·
-TD-12 pendências do Layout Engine · TD-13 `gba_block_repointer.py` é legado e não normativo.
+TD-12 pendências do Layout Engine · TD-13 `gba_block_repointer.py` é legado e não normativo · TD-14 definições divergentes de "tradução vazia" e do tipo de `translation`.
 
 ## 8. Hipóteses abertas (NÃO são regra de parser)
 
@@ -152,30 +162,23 @@ H11 glifos `1C 1D`/`1E 1F` = botões A/B · H13 byte `97` (só no Spanish). **Te
 
 ## 9. Próximas tarefas (nesta ordem; cada uma exige aprovação)
 
-### Etapa 9 — seção `text_format` no perfil REAL do M&L (única alteração permitida em arquivo protegido)
-1. **Antes de editar:** copiar `profiles/mario_luigi_ss.json` byte a byte para `tests/fixtures/mario_luigi_ss.before.json` (834 bytes; SHA-256 `e059504dc8f9de7562bad2eea102e05ad4f7f4b51aa263be54de15b88eeca424`).
-2. Alteração **aditiva**: acrescentar `text_format` **idêntico** ao de `tests/fixtures/profile_textformat_test.json` (26 comandos, `message_header`, `glyph_bytes`; hipóteses só como metadado). Não mexer nos demais campos nem na `.tbl`.
-3. Testes novos: perfil real sem `text_format` == `.before`; `text_format` real == o da fixture; `FormatSpec.from_profile_file` habilitado com 26 comandos; `check-profile` na CLI (saída 0);
-   (com ROM) `census` via CLI com o perfil real == `census_expected.json`.
-4. Regravar o baseline **deliberadamente**: `python tests/test_protected_files.py --update-baseline` (só o hash do perfil deve mudar; os 10 `.py`, a `.tbl` e o golden devem permanecer idênticos — conferir).
-5. Rodar a suíte completa (com e sem ROM) e apresentar. **Não** tocar no perfil sem a cópia `.before` feita.
+**Concluídas (não repetir):** Etapa 9 (`text_format` no perfil real, com `.before`), Etapa 10 (`roles_of`, SPEC v1.5) e **Atualização 1** (schema documentado, contrato da CLI fixado por testes, SPEC v1.6, TD-06/TD-14, documentos de continuidade). Detalhes na tabela de §4.
 
-### Etapa 10 — papéis de layout (somente metadados) e fechamento
-`roles_of(token)` (consulta; sem lógica de layout; **sem** criar `gba_layout.py`); corrigir títulos desatualizados da SPEC (§14 ainda diz "Interfaces previstas (não implementadas)" e §12 diz "ainda não gravado" — este último só depois da Etapa 9);
-atualizar `TECH_DEBT.md` (TD-10, TD-11) e `tests/README.md`; regressão completa; apresentar.
-
-### Depois (atualizações separadas, só com decisão do usuário)
-- Confirmar as 4 decisões da CLI (§5.7) e decidir `validate_entry` na API (tradução vazia, precedência de `translation_parts`, TD-06).
+### Pendentes — todos dependem de decisão do usuário
+- **Endurecer a leitura de entradas da CLI** (opcional; **muda o contrato**: saída 0 → 1): `translation`/`translation_parts` de tipo errado como erro da entrada, `original_hex` vazio como erro, e como tratar `id` duplicado (a CLI **não tem** canal de avisos por entrada; um aviso exigiria campo novo no JSON). Hoje o comportamento está só **documentado e fixado por testes** (SCHEMA §6, `CurrentBehaviorTest`).
+- **`validate_entry` na API:** continua **adiada** (SPEC §11.5); a regra de precedência existe em 3 cópias (TD-06/TD-01) e há teste de contrato; unificar mexe em módulos protegidos.
+- **TD-14** (definição única de "tradução vazia"/tipo de `translation`): exige mexer em módulos protegidos e regravar o baseline de propósito.
 - **Layout Engine** (`gba_layout.py`): exige testes em emulador do cabeçalho (H9), `FF 00`, `FF 11` e das larguras de glifo.
-- **Integração com o tradutor** (usar a visão `{FF_xx}` e o validador; proteção dos tokens — TD-03) e **Translation Provider System** (interface comum; Google, Claude, Gemini, Qwen, GLM, DeepSeek; sem `if/elif` gigante — TD-05).
-- Integrar a CLI ao `gba_rom.py`; convergir `tt.insert_entries` × `Relocator` (TD-01); corrigir comentários da `.tbl` (TD-07); normalizar fim de linha (TD-08) — sempre regravando o baseline de propósito.
+- **Integração com o tradutor** (usar a visão `{FF_xx}` e o validador; proteção dos tokens — TD-03) e **Translation Provider System** (interface comum; Google, Claude, Gemini, Qwen, GLM, DeepSeek; sem `if/elif` gigante — TD-05). **Fora do escopo até decisão própria.**
+- Integrar a CLI ao `gba_rom.py` (TD-10); convergir `tt.insert_entries` × `Relocator` (TD-01); corrigir comentários da `.tbl` (TD-07); normalizar fim de linha (TD-08) — sempre regravando o baseline de propósito.
+- Teste em emulador de `FF 35` (H10), o mais importante dos testes pendentes.
 
 ## 10. Comandos úteis
 
 ```
 python3 -m unittest discover -s tests -v                          # suíte completa (numa cópia temporária!)
 GBA_TEST_ROM=/caminho/rom.gba python3 -m unittest discover -s tests
-python3 tests/test_protected_files.py --update-baseline             # SÓ de propósito (Etapa 9)
+python3 tests/test_protected_files.py --update-baseline             # SÓ de propósito (rode com GBA_TEST_ROM para não perder o golden)
 python3 tests/fixtures/build_fixtures.py --rom ROM.gba --root .     # regenera fixtures (exige ROM)
 PYTHONPATH=. python3 evidencias/investigar_comandos_ff.py ROM.gba --profile profiles/mario_luigi_ss.json --tbl minha.tbl
 python3 gba_text_format.py check-profile --profile profiles/mario_luigi_ss.json --tbl minha.tbl
@@ -194,3 +197,4 @@ python3 gba_text_format.py census --profile P --tbl T --entries entradas.json
 - Ao injetar defeitos, o injetor deve **falhar se o trecho não existir** (evita "OK" falso); classifique sobreviventes como equivalentes ou lacunas reais.
 - Testes de permissão (`chmod`) não funcionam como root; a prova de somente leitura usa também bloqueio ativo de escrita e análise estática.
 - **Ambiente:** `/home/claude` e `/tmp` **não são persistentes** (um reinício os apagou durante o empacotamento). Só `/mnt/user-data` persiste: grave nele tudo que precisa sobreviver e evite pipelines longos (`find | sort -z | xargs`) — prefira um script Python único com `timeout`.
+- **Datas em documentos:** use a data real do ambiente; na etapa 10 o histórico da SPEC foi escrito com uma data errada (corrigida na Atualização 1). Não presuma datas.

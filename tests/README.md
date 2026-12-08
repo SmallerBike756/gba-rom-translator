@@ -66,3 +66,23 @@ a ROM e o golden ficaram idênticos.
 bytes de glifo, `TypeError` para entrada que não é `Token`, não mutação, e a regra de que
 papel é metadado (R-EV1: não muda tokenização, visão nem validação). Sem ROM ele roda por
 inteiro. O baseline **não** foi regravado: `gba_text_format.py` não é arquivo protegido.
+
+## Atualização 1 — contrato de leitura de entradas (só testes e documentação)
+
+`tests/test_text_format_entries_contract.py` (45 testes) cobre a leitura de `--entries` pela CLI e o
+schema `gba-table-text/1` (`docs/SCHEMA_GBA_TABLE_TEXT.md`):
+
+- arquivo de entradas, `--id` e `--limit` inválidos (saída 2) e erros de entrada que não interrompem as demais (saída 1);
+- precedência de `translation_parts`, "não traduzida" e `inspect --source translation`;
+- **comportamento atual, não normativo** (`CurrentBehaviorTest`, SCHEMA §6): tradução que não é texto ignorada em
+  silêncio, `original_hex` vazio aceito, `id` duplicado sem aviso, `census` que lê só os originais. Se um deles
+  mudar de propósito, atualize o documento e o teste juntos;
+- contrato: a CLI e o `table_text_encoder` do relocator calculam os mesmos bytes (e os mesmos erros); com ROM, a CLI e o
+  `_plan_entry` também (TD-06: a regra existe em três cópias);
+- o documento do schema lista exatamente os campos que `build_entry` grava.
+
+Nenhum `.py` foi alterado e o baseline **não** foi regravado. O teste da etapa 10 sobre a versão da SPEC passou
+a aceitar a v1.6 (`SpecConsistencyTest`).
+
+Resultado esperado na versão atual: **352 testes**, `OK` com `skipped=14` sem ROM (1 de permissões + 13 que
+dependem dela) e `skipped=0` ou `1` com ROM.

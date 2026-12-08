@@ -24,6 +24,7 @@ Como ler: **Evidência** diz onde o fato foi verificado; **Impacto** é o risco 
 | TD-11 | Poucos testes unitários do código legado (o `text_format` está coberto) | Média |
 | TD-12 | Pendências que bloqueiam o Layout Engine | — |
 | TD-13 | `gba_block_repointer.py` é legado e **não normativo** para a nova arquitetura | Alta |
+| TD-14 | Definições divergentes de "tradução vazia" e do tipo de `translation` entre os módulos | Baixa |
 
 ---
 
@@ -122,6 +123,8 @@ Ver também **TD-13** (status normativo do `gba_block_repointer.py`).
 
 **Ação futura.** Documentar no fluxo de tradução ou limpar `translation_parts` ao retraduzir.
 
+**Situação (Atualização 1).** Dois fatos novos, só registrados: (1) nenhum código do projeto **produz** `translation_parts` (a extração grava só `translation`, vazio, e o tradutor só escreve `translation` e nunca limpa as partes); ele só é **lido**, pelo `_plan_entry`, pelo relocator e pela CLI; (2) a regra de precedência existe agora em **três cópias** (`gba_table_text.py:778-825`, `gba_relocator.py:285-296` e a CLI de `gba_text_format.py`), o que amplia o risco de deriva descrito em TD-01. Um teste de contrato (`tests/test_text_format_entries_contract.py`) compara as três e falha se divergirem. Unificar exigiria mexer em módulos protegidos e regravar o baseline, então segue **só documentado**. Descrição do schema: `docs/SCHEMA_GBA_TABLE_TEXT.md`.
+
 ---
 
 ## TD-07 — Comentários da `.tbl` contradizem os dados
@@ -213,3 +216,18 @@ Não são defeitos, e sim conhecimento que falta. **Nada disto é implementado n
 
 **Ação futura.** Decidir, numa atualização própria, se o `block-insert` e o `gba_block_repointer.py` são aposentados, isolados num diretório `legacy/` ou mantidos com um aviso explícito no `--help`. Nenhuma alteração agora.
 
+---
+
+## TD-14 — Definições divergentes de "tradução vazia" e do tipo de `translation`
+
+**Descrição.** Os módulos não concordam sobre o que é uma `translation` vazia nem sobre o que fazer quando ela não é texto:
+
+- `_plan_entry` (`gba_table_text.py:778-781`) e a CLI: só `str` não vazia (`!= ''`) conta como tradução; qualquer outro valor (`5`, `[]`, `None`) é tratado como "não traduzida", **sem erro**; `translation` só com espaços **conta** como traduzida.
+- `table_text_encoder` (`gba_relocator.py:286`): `translation or ''`; um valor verdadeiro que não é texto (por exemplo `5`) não é tratado como "não traduzida" e, pela leitura do código, falha ao ser convertido (não executado).
+- `legacy_encoder` (`gba_relocator.py:273`) e o tradutor (`gba_translator.py:322,336`): usam `.strip()`, então um texto só com espaços é "vazio"; e `translation` que não é texto falha em `.strip()` (pela leitura do código; não executado).
+
+**Evidência.** Leitura dos arquivos acima e sondas da CLI da Atualização 1, fixadas em `tests/test_text_format_entries_contract.py` (`CurrentBehaviorTest`).
+
+**Impacto.** Baixo hoje: o extrator sempre grava `translation` como texto (vazio), e o tradutor grava texto. O risco aparece em JSONs editados à mão ou por outras ferramentas, em que uma tradução de tipo errado pode ser ignorada em silêncio pela CLI e pelo `_plan_entry`.
+
+**Ação futura.** Numa atualização própria e com aprovação: decidir uma definição única (por exemplo, tipo errado = erro da entrada) e aplicá-la, o que mexe em módulos protegidos e exige regravar o baseline de propósito. Nenhuma alteração agora. Registrado em `docs/SCHEMA_GBA_TABLE_TEXT.md` §6.

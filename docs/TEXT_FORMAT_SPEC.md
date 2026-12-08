@@ -3,8 +3,8 @@
 | Campo | Valor |
 |---|---|
 | Status | **CONGELADA** (investigação da etapa 3 aprovada) |
-| Versão da especificação | 1.5 (Q1–Q4 em §5.1; visão em §6.1; validação em §11; contrato corpo×terminador em §4.1; CLI em §14.1; `roles_of` em §14.2) |
-| Escopo | `gba_text_format.py` (a criar) e a seção `text_format` do perfil |
+| Versão da especificação | 1.6 (Q1–Q4 em §5.1; visão em §6.1; validação em §11; contrato corpo×terminador em §4.1; CLI em §14.1, com o alcance da leitura de entradas esclarecido; `roles_of` em §14.2; schema `gba-table-text/1` descrito em `docs/SCHEMA_GBA_TABLE_TEXT.md`) |
+| Escopo | `gba_text_format.py` (implementado nas etapas 4 a 10) e a seção `text_format` do perfil |
 | Fora do escopo | Layout Engine, persistência de representação nomeada no JSON, integração com tradutor, relocação |
 | ROM de referência | Europe (En,Fr,De,Es,It), 16.777.216 bytes, CRC32 `170CC574` |
 | Perfil de referência | `mario_luigi_ss_europe` (tabela em `0x4EA614`, stride `0x14`, 2387 registros × 5 slots, terminador `FF0A00`) |
@@ -79,7 +79,7 @@ ROM modificada
 | Módulo | Responsabilidade | **Não** faz |
 |---|---|---|
 | `gba_table_text.py` (existente, **intocado**) | Interpretar bytes como `text` (bytes mapeados pela `.tbl`) ou `raw` (todo o resto); `Codec` lossless; preservar bytes desconhecidos; round-trip `bytes → partes → texto → bytes`; extrair e verificar a tabela | Reconhecer comandos, dar nomes, saber comprimentos, validar semântica |
-| `gba_text_format.py` (**a criar**) | Reconstruir os bytes da mensagem, tokenizar segundo o perfil, representar comandos de forma auditável, validar preservação entre original e tradução | Modificar bytes da ROM, escrever na ROM, importar `gba_table_text`/`gba_relocator` em tempo de import, atribuir significado a comandos, decidir layout |
+| `gba_text_format.py` (**implementado**, etapas 4 a 10) | Reconstruir os bytes da mensagem, tokenizar segundo o perfil, representar comandos de forma auditável, validar preservação entre original e tradução | Modificar bytes da ROM, escrever na ROM, importar `gba_table_text`/`gba_relocator` em tempo de import, atribuir significado a comandos, decidir layout |
 | `gba_layout.py` (**futuro**, não criado nesta atualização) | Quebra de linhas, páginas, limites de caixa | Nada disso existe ainda; só papéis (`role`) ficam registrados como metadado |
 | `gba_relocator.py` (existente, **intocado**) | Alocar espaço, mover dados, atualizar ponteiros, validar a escrita | Conhecer regras de um jogo |
 
@@ -575,7 +575,11 @@ Cada função é pura (sem I/O de ROM) e não muta entradas.
 avisos só com `--strict`) · `2` = uso ou entrada inválidos (arquivo ilegível, JSON inválido, perfil
 inválido, hex ou visão inválidos, `id` inexistente, falta de terminador ou de `.tbl`).
 
-**Leitura das entradas (`--entries ARQ`)** — espelha o `_plan_entry` existente:
+**Leitura das entradas (`--entries ARQ`)** — espelha o `_plan_entry` existente **apenas na leitura da
+tradução** (precedência e "não traduzida"). A CLI **não** confere `slot`, `offset_hex`, `ptr_locations`,
+`parts` × `original_hex`, ROM nem `check_tags`: uma entrada sem achados na CLI **não** está, por isso,
+apta para inserção. O formato do arquivo e os comportamentos atuais que divergem entre os módulos estão em
+`docs/SCHEMA_GBA_TABLE_TEXT.md` (§2 e §6):
 - o arquivo é uma **lista JSON** de objetos com `schema = "gba-table-text/1"`; outra coisa na lista é
   **erro da entrada** (as demais entradas continuam sendo processadas; saída final `1`);
 - **original** = `bytes.fromhex(original_hex)` (corpo **sem** terminador, §4.1);
@@ -584,7 +588,12 @@ inválido, hex ou visão inválidos, `id` inexistente, falta de terminador ou de
   (`entrada_traducao_divergente`); os dois vazios = **não traduzida** (ignorada, sem achados);
 - a visão `{FF_xx}` **não** é aceita dentro de `translation` (a visão não é persistida); ela só entra
   pelas opções explícitas `--view`, `--original-view` e `--translated-view`;
-- o `terminator_hex` das entradas é informativo (§4.1).
+- o `terminator_hex` das entradas é informativo (§4.1);
+- **comportamento atual, não normativo** (SCHEMA §6; fixado em `tests/test_text_format_entries_contract.py`):
+  `translation` que não é texto, e `translation_parts` "falso" (`0`, `[]`, `""`), são tratados como não
+  traduzidos, sem erro; `original_hex` vazio é aceito em `inspect` e `census`; `id` duplicado é processado sem
+  aviso (com `--id`, a primeira ocorrência vence); `census` lê só os originais, então uma tradução inválida
+  não aparece nele (use `validate`).
 - `--id ID` (repetível) seleciona entradas (`id` inexistente = saída `2`); `--limit N` processa as N primeiras.
 
 **Perfil exigido.** `inspect`, `validate` e `census` exigem a seção `text_format` no perfil: sem ela
@@ -651,4 +660,5 @@ Consulta **pura** dos papéis anotados em um `Token` (campo `role`, SPEC §12 e 
 | 2026-10-08 | Versão 1.2: representação visual e bijeção (§6.1, garantias B1–B8); §14 atualizado (etapa 6). Nenhum fato `observed` mudou. |
 | 2026-10-08 | Versão 1.3: validação formalizada (§11): `truncated` no V-E1 (A1), V-W1 suprimido com V-E1 (A2), comparação por bytes e ponto cego (A3), granularidade/offsets/ordenação (A4), interface e exceções (A5), propriedades. Nenhum fato `observed` mudou. |
 | 2026-10-08 | Versão 1.4: contrato corpo×terminador (§4.1) e CLI somente leitura (§14.1: `check-profile`, `inspect`, `validate`, `census`, formatos, códigos de saída, leitura das entradas). Nenhum fato `observed` mudou. |
-| 2026-11-12 | Versão 1.5 (etapa 10): `roles_of(token)` implementada (§14.2, somente consulta de metadado); títulos corrigidos (§12 "gravado na etapa 9"; §14 "implementadas e previstas"). Nenhum fato `observed` mudou; nenhum papel novo. |
+| 2026-12-08 | Versão 1.5 (etapa 10): `roles_of(token)` implementada (§14.2, somente consulta de metadado); títulos corrigidos (§12 "gravado na etapa 9"; §14 "implementadas e previstas"). Nenhum fato `observed` mudou; nenhum papel novo. |
+| 2026-12-08 | Versão 1.6 (Atualização 1): documentação e testes, **sem mudança de código nem de comportamento**. §14.1 esclarece que a leitura de entradas espelha só a tradução do `_plan_entry` e registra comportamentos atuais não normativos; novo `docs/SCHEMA_GBA_TABLE_TEXT.md`; correções de redação ("a criar" → implementado). Nenhum fato `observed` mudou; nenhum papel novo. |

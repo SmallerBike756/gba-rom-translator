@@ -188,11 +188,13 @@ class SpecConsistencyTest(unittest.TestCase):
             raise unittest.SkipTest('SPEC ausente neste checkout')
         cls.text = p.read_text(encoding='utf-8')
 
-    def test_versao_1_5(self):
+    def test_versao_da_spec_inclui_a_1_5_no_historico(self):
+        """A §14.2 nasceu na v1.5 (etapa 10); desde a Atualização 1 a versão corrente é a 1.6."""
         row = next(l for l in self.text.splitlines() if l.startswith('| Versão da especificação'))
-        self.assertIn('1.5', row)
+        self.assertIn('| 1.6 ', row)
         self.assertNotIn('| 1.4', row)
-        self.assertIn('Versão 1.5', self.text)
+        self.assertIn('Versão 1.5 (etapa 10)', self.text)
+        self.assertIn('Versão 1.6 (Atualização 1)', self.text)
 
     def test_titulos_corrigidos(self):
         self.assertNotIn('ainda **não** gravado', self.text)
