@@ -2,7 +2,7 @@
 
 Ferramenta em Python para **extrair, traduzir e reinserir o texto de ROMs de Game Boy Advance**, preservando os códigos de controle do jogo. O jogo de referência, e o único validado até agora, é **Mario & Luigi: Superstar Saga (Europe)**.
 
-> **Status:** em desenvolvimento. As Etapas 0 a 10 do plano estão concluídas (extração guiada por tabela de ponteiros, interpretação estrutural dos comandos de texto, perfil do jogo e validação). O **Layout Engine** (quebra de linha, caixas de diálogo) ainda **não** existe e a camada de formato **ainda não está integrada** ao tradutor.
+> **Status:** em desenvolvimento. As Etapas 0 a 10 e a Atualização 1 estão concluídas (extração guiada por tabela de ponteiros, interpretação estrutural dos comandos de texto, perfil do jogo e validação). O **Layout Engine** (quebra de linha, caixas de diálogo) ainda **não** existe e a camada de formato **ainda não está integrada** ao tradutor.
 
 ## ⚠️ ROMs não estão incluídas
 
@@ -35,8 +35,9 @@ ROM de referência usada nos testes:
 | `gba_detector.py`, `gba_lang_filter.py`, `gba_utils.py` | Detecção de regiões de diálogo, filtro de idioma e utilitários |
 | `minha.tbl` | Tabela de caracteres do jogo |
 | `profiles/mario_luigi_ss.json` | Perfil do jogo, incluindo a seção `text_format` (26 comandos) |
-| `docs/TEXT_FORMAT_SPEC.md` | **Especificação normativa** do formato de texto (v1.5) |
-| `docs/TECH_DEBT.md` | Dívidas técnicas conhecidas (TD-01 a TD-13) |
+| `docs/TEXT_FORMAT_SPEC.md` | **Especificação normativa** do formato de texto (v1.6) |
+| `docs/SCHEMA_GBA_TABLE_TEXT.md` | Schema `gba-table-text/1` das entradas (descritivo) |
+| `docs/TECH_DEBT.md` | Dívidas técnicas conhecidas (TD-01 a TD-14) |
 | `evidencias/` | Scripts de investigação e relatórios que sustentam a especificação |
 | `tests/` | Suíte de testes e fixtures (veja `tests/README.md`) |
 | `CONTINUIDADE.md` | Histórico, regras de trabalho e estado do projeto |
@@ -73,6 +74,8 @@ python gba_text_format.py census --profile profiles/mario_luigi_ss.json --tbl mi
 
 Os formatos e códigos de saída estão em `docs/TEXT_FORMAT_SPEC.md` §14.1.
 
+> `--entries` só lê e valida a **tradução** das entradas. Uma entrada sem achados na CLI **não** está, por isso, apta para inserção (a CLI não confere ROM, ponteiros nem `check_tags`). O formato do arquivo e os comportamentos atuais estão em `docs/SCHEMA_GBA_TABLE_TEXT.md`.
+
 ## Testes
 
 ```bash
@@ -85,7 +88,7 @@ GBA_TEST_ROM=/caminho/para/sua.rom.gba python -m unittest discover -s tests
 
 No PowerShell: `$env:GBA_TEST_ROM="C:\caminho\sua.gba"` antes do comando.
 
-Resultado esperado na versão atual: **307 testes**, `OK` com `skipped=13` sem ROM e `skipped=0` ou `1` com ROM (o teste de permissões é ignorado quando se roda como root).
+Resultado esperado na versão atual: **352 testes**, `OK` com `skipped=14` sem ROM e `skipped=0` ou `1` com ROM (o teste de permissões é ignorado quando se roda como root).
 
 Os testes `test_protected_files` travam, por hash, os arquivos legados, a `.tbl` e o perfil. Se você alterar um deles de propósito, leia `tests/README.md` antes de regravar a linha de base.
 
@@ -115,7 +118,7 @@ A função de cada comando está documentada com seu **nível de evidência**: `
 
 ## Contribuindo
 
-Leia `CONTINUIDADE.md` e `docs/TEXT_FORMAT_SPEC.md` antes de propor mudanças. Princípios do projeto: mudanças aditivas, nenhuma alteração em arquivos protegidos sem aprovação, hipóteses nunca como regra, e testes separando o que depende da ROM do que não depende.
+Leia `CONTINUIDADE.md`, `docs/TEXT_FORMAT_SPEC.md` e `docs/SCHEMA_GBA_TABLE_TEXT.md` antes de propor mudanças. Princípios do projeto: mudanças aditivas, nenhuma alteração em arquivos protegidos sem aprovação, hipóteses nunca como regra, e testes separando o que depende da ROM do que não depende.
 
 ## Licença
 
